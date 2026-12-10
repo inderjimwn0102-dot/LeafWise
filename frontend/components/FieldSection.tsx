@@ -1,136 +1,109 @@
 import Image from "next/image";
-import { LuArrowRight, LuCircleCheck, LuGlobe } from "react-icons/lu";
-import Brand from "@/components/Brand";
-import { handScanner, leafTomato } from "@/lib/assets";
+import { LuHistory, LuLeaf} from "react-icons/lu";
+import Reveal from "@/components/Reveal";
 
 const photoTips = [
-  "01    Capture a single leaf in clear daylight.",
-  "02    Keep the leaf sharp and fill the frame.",
-  "03    Review your result before taking action.",
+  { step: "01", text: "Capture a single leaf in clear daylight." },
+  { step: "02", text: "Keep the leaf sharp and fill the frame." },
+  { step: "03", text: "Review your result before taking action." },
 ];
 
 /**
- * "02 · Field accessibility" (Figma 1:148) — 1728×1100, bg #f5efe4.
- * The illustration group is laid out at exact Figma pixels (650×760)
- * and scaled as a unit by `.scan-wrap` / `.scan-group` in globals.css.
+ * "02 · Field accessibility" — supplied phone mockup with the mobile app.
+ * On desktop the section is exactly one viewport tall (phone sized to the
+ * viewport, not fixed px) so heading, tips, and phone all fit on screen;
+ * below xl it stacks naturally.
  */
 export default function FieldSection() {
   return (
     <section
       id="field"
-      className="relative overflow-hidden bg-bone xl:min-h-[1100px]"
+      className="relative overflow-hidden bg-paper xl:flex xl:h-screen xl:max-h-[1100px] xl:min-h-[700px] xl:items-center"
     >
-      <div className="mx-auto w-full max-w-[1728px] px-6 pt-16 pb-16 md:px-10 xl:px-[150px] xl:pt-[125px] xl:pb-0">
-        <p className="text-[14px] leading-[21.7px] text-ink">
-          02 / FIELD ACCESSIBILITY
-        </p>
+      <div className="mx-auto w-full max-w-[1728px] px-6 pt-16 pb-16 md:px-10 xl:px-[150px] xl:py-0">
+        <p className="mkt-tag">02 / Field Accessibility</p>
 
-        <div className="mt-12 flex flex-col items-start gap-12 xl:mt-[67px] xl:flex-row xl:items-center xl:gap-[100px]">
-          {/* Introduction — Figma 1:151 @150,2752 590×590, gap 24 */}
-          <div className="flex w-full max-w-[590px] flex-col gap-6">
+        <div className="mt-7 flex flex-col items-start gap-12 xl:mt-8 xl:flex-row xl:items-center xl:gap-[100px]">
+          {/* Introduction */}
+          <Reveal className="flex w-full max-w-[590px] flex-col gap-6">
             <h2 className="d66 font-display leading-[1.16] text-ink">
               Made for the field.
               <br />
               Not just a desk.
             </h2>
-            <p className="max-w-[550px] text-[19px] leading-[1.55] text-ink xl:text-[22px] xl:leading-[34.1px]">
+            <p className="max-w-[550px] text-[19px] leading-[1.55] text-ink/70 xl:text-[22px] xl:leading-[34.1px]">
               Your next observation could be growing right outside. Take Leafwise
               with you, wherever your plants are.
             </p>
 
-            <div className="flex flex-col gap-[18px]">
+            {/* Photo tips — numbered medallions instead of loose text lines */}
+            <ol className="flex list-none flex-col gap-3.5 p-0">
               {photoTips.map((tip) => (
-                <p
-                  key={tip}
-                  className="text-[17px] leading-[26.35px] whitespace-pre text-ink"
-                >
-                  {tip}
-                </p>
-              ))}
-            </div>
-
-            <p className="text-[14px] leading-[21.7px] text-ink">
-              Mobile browser ready&nbsp;&nbsp;·&nbsp;&nbsp;No app to install
-            </p>
-
-            {/* Saved-scan explanation — Figma 1:159, pad-top 20, gap 6 */}
-            <div className="flex flex-col gap-[6px] border-t border-ink/10 pt-5">
-              <p className="font-display text-[22px] leading-[25.52px] text-ink">
-                One garden. One scan history.
-              </p>
-              <p className="text-[16px] leading-[24.8px] text-ink">
-                Sign in to keep leaf images in Supabase Storage
-                <br className="hidden xl:block" /> and revisit your observations
-                across devices.
-              </p>
-            </div>
-          </div>
-
-          {/* Hand + phone illustration — Figma 1:162, 650×760 */}
-          <div className="scan-wrap shrink-0">
-            <div className="scan-group">
-              <Image
-                src={handScanner}
-                alt="A hand holding a phone scanning a tomato plant"
-                width={650}
-                height={760}
-                className="absolute top-0 left-0"
-              />
-
-              {/* Mobile scanner mockup — Figma 1:246, @187,72 within group */}
-              <div className="absolute top-[72px] left-[187px] flex h-[540px] w-[276px] flex-col gap-[14px] overflow-hidden rounded-[20px] bg-paper px-4 pt-3 shadow-[0_18px_40px_rgba(6,26,43,0.12)]">
-                {/* Browser bar */}
-                <div className="flex w-[125px] justify-between text-[10px] leading-[13.5px] text-ink">
-                  <span>9:41</span>
-                  <span className="inline-flex items-center gap-1">
-                    leafwise.app <LuGlobe aria-hidden="true" size={10} />
+                <li key={tip.step} className="flex items-center gap-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cta/10 text-[13px] font-bold text-cta">
+                    {tip.step}
                   </span>
-                </div>
+                  <span className="text-[16px] font-medium leading-[1.5] text-ink/85 xl:text-[17px]">
+                    {tip.text}
+                  </span>
+                </li>
+              ))}
+            </ol>
+        
 
-                <p className="font-display text-[23px] leading-[31.05px] text-ink">
-                  <Brand />
+            {/* Saved-scan explanation — mini card with icon medallion */}
+            <div className="flex items-start gap-4 rounded-2xl border border-ink/10 bg-white p-5 shadow-[0_12px_28px_-18px_rgba(6,26,43,0.25)]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest text-white">
+                <LuHistory aria-hidden="true" size={19} />
+              </span>
+              <div className="flex flex-col gap-1.5">
+                <p className="font-display text-[20px] leading-[1.25] text-ink">
+                  One garden. One scan history.
                 </p>
-                <p className="font-display text-[19px] leading-[25.65px] text-ink">
-                  A little closer to clarity.
-                </p>
-                <p className="text-[12px] leading-[16.2px] whitespace-pre text-ink">
-                  {"Capture a single leaf\nin clear daylight."}
-                </p>
-
-                {/* Camera framing guide — Figma 1:253, 244×190 */}
-                <div className="flex h-[190px] w-[244px] items-center justify-center rounded-[12px] border-2 border-tealbright bg-bone">
-                  <Image
-                    src={leafTomato}
-                    alt="Tomato leaf framed inside the camera guide"
-                    width={186}
-                    height={165}
-                  />
-                </div>
-
-                {/* Instant result — Figma 1:283, 244×84 */}
-                <div className="flex h-[84px] w-[244px] flex-col justify-center gap-[5px] rounded-[10px] bg-bone px-[10px] py-3">
-                  <p className="text-[9px] leading-[12.15px] text-ink">
-                    EXAMPLE RESULT
-                  </p>
-                  <p className="font-display text-[17px] leading-[22.95px] text-ink">
-                    Tomato · Early blight
-                  </p>
-                  <p className="text-[11px] leading-[14.85px] text-ink">
-                    96.4% model confidence
-                  </p>
-                </div>
-
-                <div className="flex h-[36px] w-[244px] items-center justify-center rounded-[30px] bg-teal text-[12px] leading-[16.2px] text-ink">
-                  Analyze leaf
-                  <LuArrowRight aria-hidden="true" size={15} />
-                </div>
-                <p className="text-[10px] leading-[13.5px] text-ink">
-                  <LuCircleCheck aria-hidden="true" size={13} className="mr-1 inline align-[-2px]" />
-                  Saved to your scans
+                <p className="text-[15px] leading-[1.6] text-ink/70">
+                  Sign in to keep leaf images in Supabase Storage and revisit
+                  your observations across devices.
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
+
+          {/* Supplied phone artwork on a soft disc, with floating chips.
+              The transparent PNG already contains the Leafwise mobile
+              dashboard. */}
+          <Reveal
+            delay={140}
+            className="relative mx-auto w-full max-w-[420px] shrink-0 sm:max-w-[480px] xl:mx-0 xl:aspect-[573/956] xl:h-[min(74vh,800px)] xl:w-auto xl:max-w-none"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute left-1/2 top-1/2 aspect-square h-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-soft"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute left-1/2 top-1/2 aspect-square h-[98%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/5"
+            />
+            <Image
+              src="/mobile.png"
+              alt="Leafwise mobile dashboard on a phone showing eight scans and the Leaf Photo Guide"
+              width={573}
+              height={956}
+              sizes="(min-width:1280px) 440px, (min-width:640px) 480px, 420px"
+              className="relative h-auto w-full xl:h-full xl:object-contain"
+            />
+            <span className="absolute left-0 top-[16%] hidden items-center gap-2 rounded-full border border-ink/10 bg-white py-1.5 pl-1.5 pr-3.5 text-[13px] font-semibold text-ink shadow-[0_12px_24px_-12px_rgba(6,26,43,0.35)] sm:inline-flex xl:-left-10">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-healthy-tint text-healthy-text">
+                <LuLeaf aria-hidden="true" size={14} />
+              </span>
+              38 classes
+            </span>
+            <span className="absolute bottom-[14%] right-0 hidden items-center gap-2 rounded-full border border-ink/10 bg-white py-1.5 pl-1.5 pr-3.5 text-[13px] font-semibold text-ink shadow-[0_12px_24px_-12px_rgba(6,26,43,0.35)] sm:inline-flex xl:-right-8">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-cta/10 text-cta">
+                <LuHistory aria-hidden="true" size={14} />
+              </span>
+              Scan history
+            </span>
+          </Reveal>
         </div>
       </div>
     </section>

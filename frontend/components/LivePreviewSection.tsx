@@ -1,20 +1,35 @@
 import Image from "next/image";
-import { leafTomato, twilightBg } from "@/lib/assets";
-
-const tabs = ["Healthy leaf", "Early blight", "Powdery mildew"];
+import { LuImages, LuLeaf, LuScanLine } from "react-icons/lu";
+import Reveal from "@/components/Reveal";
+import { twilightBg } from "@/lib/assets";
 
 const facts = [
-  { value: "38", label: "SUPPORTED CLASSES" },
-  { value: "300 × 300", label: "RGB MODEL INPUT" },
-  { value: "3", label: "SAMPLE LEAVES" },
+  {
+    icon: <LuLeaf aria-hidden="true" size={22} />,
+    value: "38",
+    label: "SUPPORTED CLASSES",
+    caption: "14 plants — healthy and diseased",
+  },
+  {
+    icon: <LuScanLine aria-hidden="true" size={22} />,
+    value: "224 × 224",
+    label: "RGB MODEL INPUT",
+    caption: "One clear leaf, sized for the model",
+  },
+  {
+    icon: <LuImages aria-hidden="true" size={22} />,
+    value: "3",
+    label: "LEAVES TO TRY",
+    caption: "Start with a sample below",
+  },
 ];
 
-/** "05 · Live preview" (Figma 1:612) — 1728×1150, twilight + wash. */
+/** "05 · Live preview" — night landscape and the three model facts, kept simple. */
 export default function LivePreviewSection() {
   return (
     <section
       id="live-preview"
-      className="relative overflow-hidden bg-night xl:min-h-[1150px]"
+      className="relative overflow-hidden bg-night xl:min-h-[920px]"
     >
       <Image
         src={twilightBg}
@@ -24,101 +39,41 @@ export default function LivePreviewSection() {
         aria-hidden="true"
         className="object-cover object-center"
       />
-      <div className="absolute inset-0 bg-night/35" aria-hidden="true" />
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-night/45 via-night/20 to-night/60"
+        aria-hidden="true"
+      />
 
-      <div className="relative mx-auto flex w-full max-w-[1728px] flex-col items-center px-6 pt-16 pb-16 text-center md:px-10 xl:px-[180px] xl:pt-[90px] xl:pb-0">
-        <p className="text-[14px] leading-[21px] text-paper">05 / LIVE PREVIEW</p>
+      <div className="relative mx-auto flex w-full max-w-[1728px] flex-col items-center px-6 pt-16 pb-16 text-center md:px-10 xl:px-[180px] xl:pt-[130px] xl:pb-[130px]">
+        <p className="mkt-tag">05 / Live Preview</p>
         <h2 className="d64 mt-6 font-display leading-[1.15] text-paper xl:mt-[30px]">
           Curious? Start with a leaf.
         </h2>
-        <p className="mt-4 text-[18px] leading-[1.5] text-paper xl:mt-[28px] xl:text-[20px] xl:leading-[30px]">
+        <p className="mt-4 max-w-[560px] text-[18px] leading-[1.55] text-paper/85 xl:mt-[28px] xl:text-[20px] xl:leading-[31px]">
           Explore an example before you scan your own.
         </p>
 
-        {/* Sample switcher — Figma 1:618 (static: Figma supplies one state) */}
-        <div
-          className="mt-8 flex w-fit max-w-full items-center gap-1 rounded-[40px] bg-night p-[6px] xl:mt-[27px]"
-          aria-label="Sample leaves: Early blight selected (static preview)"
-        >
-          {tabs.map((tab) => (
-            <span
-              key={tab}
-              aria-current={tab === "Early blight" ? "true" : undefined}
-              className={`min-w-0 rounded-[30px] px-3 py-3 text-[16px] leading-6 whitespace-nowrap sm:px-[25px] ${
-                tab === "Early blight"
-                  ? "bg-teal text-ink"
-                  : "text-paper"
-              }`}
-            >
-              {tab}
-            </span>
+        {/* Model facts — frosted glass cards, same register as How It Works.
+            Hover lifts the card; the border colour never changes. */}
+        <div className="mt-12 grid w-full max-w-[1100px] grid-cols-1 gap-5 sm:grid-cols-3 xl:mt-[72px] xl:gap-6">
+          {facts.map((fact, index) => (
+            <Reveal key={fact.label} delay={index * 130} className="h-full">
+              <div className="flex h-full flex-col items-center gap-3 rounded-[24px] border border-white/25 bg-white/10 px-6 py-7 shadow-[0_18px_36px_-24px_rgba(0,0,0,0.55)] backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:bg-white/15">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-paper text-night">
+                  {fact.icon}
+                </span>
+                <span className="d42 font-display leading-[1.15] text-paper">
+                  {fact.value}
+                </span>
+                <span className="text-[11px] font-bold tracking-[0.14em] text-paper/85">
+                  {fact.label}
+                </span>
+                <span className="text-[13.5px] leading-[1.5] text-paper/70">
+                  {fact.caption}
+                </span>
+              </div>
+            </Reveal>
           ))}
-        </div>
-
-        {/* Example diagnosis card — Figma 1:625, 1050×420 */}
-        <div className="mt-8 flex w-full max-w-[1050px] flex-col items-center gap-10 rounded-[24px] bg-paper p-5 text-left sm:flex-row xl:mt-[29px] xl:gap-[50px] xl:px-10 xl:py-[30px]">
-          <figure className="flex w-full max-w-[322px] shrink-0 flex-col items-center gap-2">
-            <div className="flex h-[220px] w-full items-center justify-center overflow-hidden rounded-[14px] bg-bone sm:h-[286px]">
-              <Image
-                src={leafTomato}
-                alt="Illustrated tomato leaf showing early blight symptoms"
-                width={322}
-                height={286}
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <figcaption className="text-[12px] leading-[18px] text-ink">
-              Illustrated sample · Tomato
-            </figcaption>
-          </figure>
-
-          <div className="flex min-w-0 flex-1 flex-col gap-[15px]">
-            <p className="text-[11px] leading-[16.5px] text-ink">
-              EXAMPLE PREDICTION
-            </p>
-            <h3 className="d35 font-display leading-[1.15] text-ink">
-              Tomato — Early blight
-            </h3>
-            <div className="flex items-center gap-[15px]">
-              <span className="d70 font-display leading-[1.15] text-ink">
-                96.4%
-              </span>
-              <span className="text-[14px] leading-[21px] whitespace-pre-line text-ink">
-                {"model\nconfidence"}
-              </span>
-            </div>
-            <p className="text-[17px] leading-[25.5px] whitespace-pre-line text-ink">
-              {"Brown concentric spots and yellowing are\ncommon visual cues associated with this class."}
-            </p>
-            <p className="text-[14px] leading-[21px] text-ink">
-              Compare with local guidance before acting.
-            </p>
-          </div>
-        </div>
-
-        {/* Model facts — Figma 1:665 */}
-        <div className="mt-10 flex flex-wrap items-start justify-center gap-x-10 gap-y-6 pt-3 xl:mt-12 xl:gap-[110px]">
-          {facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col items-center">
-              <span className="d42 font-display leading-[1.15] text-paper">
-                {fact.value}
-              </span>
-              <span className="mt-2 text-[11px] leading-[16.5px] text-paper">
-                {fact.label}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Responsible-use disclaimer — Figma 1:675 */}
-        <div className="mt-10 flex w-full max-w-[762px] flex-col items-center gap-[6px] rounded-[18px] bg-night px-5 py-4 text-center xl:mt-[66px] xl:px-7">
-          <p className="text-[17px] leading-[25.5px] text-paper">
-            A helpful estimate. Not an agricultural diagnosis.
-          </p>
-          <p className="text-[13px] leading-[19.5px] text-paper">
-            Example scores are illustrative. Real-world lighting, look-alike
-            symptoms and unsupported plants can affect results.
-          </p>
         </div>
       </div>
     </section>

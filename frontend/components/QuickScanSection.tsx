@@ -1,8 +1,9 @@
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 import UploadPill from "./UploadPill";
 import { quickScanBg } from "@/lib/assets";
 
-/** "07 · Quick scan" (Figma 1:787) — 1728×1108, barn photo at y=256. */
+/** "07 · Quick scan" (Figma 1:787) — invitation over the farm banner photo. */
 export default function QuickScanSection() {
   return (
     <section id="quick-scan" className="relative overflow-hidden bg-paper xl:min-h-[1108px]">
@@ -17,9 +18,9 @@ export default function QuickScanSection() {
 
       <div className="relative mx-auto w-full max-w-[1728px] px-6 py-20 md:px-10 xl:px-[140px] xl:py-0">
         {/* Invitation — Figma 1:789 @140,188 (relative), 650×397, gap 25 */}
-        <div className="flex w-full max-w-[650px] flex-col gap-5 xl:mt-[188px]">
-          <p className="text-[13px] leading-[19.5px] text-ink">
-            YOUR NEXT HEALTHIER HARVEST STARTS HERE
+        <Reveal className="flex w-full max-w-[650px] flex-col gap-5 xl:mt-[188px]">
+          <p className="mkt-tag">
+            Your next healthier harvest starts here
           </p>
           <h2 className="d76 font-display leading-[1.12] text-ink">
             Check your plant’s
@@ -29,8 +30,11 @@ export default function QuickScanSection() {
           <p className="text-[18px] leading-[1.5] whitespace-pre-line text-ink xl:text-[21px] xl:leading-[31.5px]">
             {"One clear photo. A more informed next step.\nGive your leaves a little attention today."}
           </p>
-          <UploadPill id="quick-scan-upload" className="mt-3 xl:mt-[9px]" />
-        </div>
+        </Reveal>
+
+        <Reveal delay={160} className="w-full max-w-[650px]">
+          <UploadPill id="quick-scan-upload" className="mt-6 xl:mt-[25px]" />
+        </Reveal>
       </div>
     </section>
   );

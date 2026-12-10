@@ -1,107 +1,115 @@
 import Image from "next/image";
-import { LuArrowLeft, LuArrowRight, LuArrowUpRight } from "react-icons/lu";
-import { cropPotato, cropTomato } from "@/lib/assets";
+import { LuArrowUpRight, LuGraduationCap, LuShovel, LuTractor } from "react-icons/lu";
+import Reveal from "@/components/Reveal";
+import { cropAsset } from "@/lib/plant-assets";
 
 const stories = [
   {
-    eyebrow: "01 / HOME GARDENERS",
+    eyebrow: "Home gardeners",
+    icon: <LuShovel aria-hidden="true" size={17} />,
     quote: "“What’s happening to my tomatoes?”",
     body: "Spot early fungal-looking marks before they spread. Compare visible symptoms and keep a record of what changes over time.",
     cta: "Start with a garden leaf",
-    image: cropTomato,
-    alt: "Illustration of a tomato plant",
+    href: "#quick-scan",
+    image: cropAsset("Tomato").image,
+    alt: "Tomato crop",
   },
   {
-    eyebrow: "02 / SMALLHOLDER FARMERS",
+    eyebrow: "Smallholder farmers",
+    icon: <LuTractor aria-hidden="true" size={17} />,
     quote: "“Which plants need a closer look?”",
     body: "Triage a suspicious leaf before speaking with an extension officer. Bring an image and a clearer question—not a treatment assumption.",
     cta: "Prepare for a field visit",
-    image: cropPotato,
-    alt: "Illustration of a potato plant",
+    href: "#quick-scan",
+    image: cropAsset("Corn (maize)").image,
+    alt: "Corn crop",
   },
 ];
 
-/** "06 · Use cases" (Figma 1:678) — 1728×1150, pad 100/116. */
+/** "06 · Use cases" — audience stories with the app's crop photos. */
 export default function UseCasesSection() {
   return (
-    <section
-      id="use-cases"
-      className="relative bg-paper xl:min-h-[1150px]"
-    >
-      <div className="mx-auto w-full max-w-[1728px] px-6 pt-16 pb-16 md:px-10 xl:px-[116px] xl:pt-[100px] xl:pb-0">
-        <p className="text-[14px] leading-[21.7px] text-ink">06 / USE CASES</p>
+    <section id="use-cases" className="relative bg-paper">
+      <div className="mx-auto w-full max-w-[1728px] px-6 pt-16 pb-16 md:px-10 xl:px-[116px] xl:pt-[110px] xl:pb-[110px]">
+        <p className="mkt-tag">06 / Use Cases</p>
 
-        <div className="mt-6 flex flex-col gap-4 xl:mt-[29px] xl:flex-row xl:items-start xl:justify-between xl:gap-[60px]">
+        <div className="mt-6 flex flex-col gap-4 xl:mt-[29px] xl:flex-row xl:items-end xl:justify-between xl:gap-[60px]">
           <h2 className="d64 font-display leading-[1.16] text-ink">
             For everyone who grows.
           </h2>
-          <p className="text-[16px] leading-[24.8px] text-ink" aria-hidden="true">
-            Real questions. Thoughtful next steps.
-            <LuArrowLeft aria-hidden="true" size={16} className="mx-2 inline align-[-3px]" />
-            <LuArrowRight aria-hidden="true" size={16} className="inline align-[-3px]" />
+          <p className="max-w-[420px] text-[16px] leading-[1.6] text-ink/60">
+            Gardeners, farmers, and students use Leafwise differently — but
+            always as a starting point for a closer look, never the final word.
           </p>
         </div>
 
-        {/* Story cards — Figma 1:683 */}
-        <div className="mt-10 grid grid-cols-1 gap-7 xl:mt-[36px] xl:grid-cols-2">
-          {stories.map((story) => (
-            <article
-              key={story.eyebrow}
-              className="relative flex min-h-[395px] flex-col gap-[22px] overflow-hidden rounded-[24px] bg-paper p-6 ring-1 ring-ink/5 xl:p-9"
-            >
-              <p className="text-[12px] leading-[18.6px] text-ink">
-                {story.eyebrow}
-              </p>
-              <h3 className="d34 font-display leading-[1.16] text-ink">
-                {story.quote}
-              </h3>
-              <p className="max-w-[560px] text-[18px] leading-[1.55] text-ink xl:text-[19px] xl:leading-[29.45px]">
-                {story.body}
-              </p>
-              <a
-                href="#quick-scan"
-                className="mt-auto inline-flex w-fit items-center gap-1.5 text-[15px] leading-[23.25px] text-ink transition-opacity duration-200 hover:opacity-70"
-              >
-                <>{story.cta}<LuArrowUpRight aria-hidden="true" size={16} /></>
-              </a>
-              <Image
-                src={story.image}
-                alt={story.alt}
-                width={191}
-                height={65}
-                className="pointer-events-none absolute right-4 bottom-4 hidden h-[65px] w-[191px] object-contain opacity-80 sm:block xl:right-6"
-              />
-            </article>
+        {/* Story cards — photo band, icon medallion, quote, pill CTA */}
+        <div className="mt-10 grid grid-cols-1 gap-7 xl:mt-[40px] xl:grid-cols-2">
+          {stories.map((story, index) => (
+            <Reveal key={story.eyebrow} delay={index * 130} className="h-full">
+              <article className="mkt-card group flex h-full flex-col overflow-hidden">
+                <div className="relative h-[170px] w-full shrink-0 overflow-hidden bg-soft sm:h-[190px]">
+                  <Image
+                    src={story.image}
+                    alt={story.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 700px"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                  />
+                  <span className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-forest shadow-[0_6px_16px_rgba(16,52,59,0.18)]">
+                    {story.icon}
+                  </span>
+                  <span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-forest shadow-[0_6px_16px_rgba(16,52,59,0.18)]">
+                    {story.eyebrow}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col gap-4 p-6 xl:p-8">
+                  <h3 className="text-[26px] font-display leading-[1.25] text-ink xl:text-[30px]">
+                    {story.quote}
+                  </h3>
+                  <p className="max-w-[560px] text-[16px] leading-[1.6] text-ink/70 xl:text-[17px]">
+                    {story.body}
+                  </p>
+                  <a
+                    href={story.href}
+                    className="app-btn-quiet mt-auto h-11 w-fit px-5 text-[14px] font-semibold"
+                  >
+                    {story.cta}
+                    <LuArrowUpRight aria-hidden="true" size={16} />
+                  </a>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
 
-        {/* Student card — Figma 1:779 */}
-        <div className="mt-7 flex flex-col gap-8 rounded-[24px] bg-paper p-6 ring-1 ring-ink/5 xl:mt-8 xl:flex-row xl:items-start xl:gap-[60px] xl:px-[38px] xl:py-8">
-          <div className="flex flex-col gap-3">
-            <p className="text-[12px] leading-[18.6px] text-ink">
-              03 / AGRICULTURE STUDENTS
-            </p>
-            <h3 className="d33 font-display leading-[1.16] text-ink">
-              Turn observation into learning.
-            </h3>
+        {/* Student strip */}
+        <Reveal className="mkt-card mt-7 flex flex-col gap-6 p-6 xl:mt-8 xl:flex-row xl:items-center xl:gap-[48px] xl:px-[38px] xl:py-8">
+          <div className="flex items-center gap-4">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cta text-white shadow-[0_10px_20px_-10px_rgba(239,101,69,0.7)]">
+              <LuGraduationCap aria-hidden="true" size={22} />
+            </span>
+            <div className="flex flex-col gap-1">
+              <p className="text-[11px] font-bold uppercase leading-[16px] tracking-[0.08em] text-cta">
+                Agriculture students
+              </p>
+              <h3 className="text-[24px] font-display leading-[1.2] text-ink xl:text-[28px]">
+                Turn observation into learning.
+              </h3>
+            </div>
           </div>
-          <div className="flex flex-col gap-3 xl:w-[632px]">
-            <p className="text-[17px] leading-[1.55] whitespace-pre-line text-ink xl:text-[18px] xl:leading-[27.9px]">
-              {"Connect leaf symptoms with class predictions. Compare similar conditions\nand learn why image quality and uncertainty matter."}
-            </p>
-            <a
-              href="#live-preview"
-              className="inline-flex w-fit items-center gap-1.5 text-[15px] leading-[23.25px] text-ink transition-opacity duration-200 hover:opacity-70"
-            >
-              Explore the sample leaves
-              <LuArrowUpRight aria-hidden="true" size={16} />
-            </a>
-          </div>
-        </div>
-
-        <p className="mt-8 text-[16px] leading-[24.8px] text-ink xl:mt-[52px]">
-          A second pair of eyes—not a replacement for local expertise.
-        </p>
+          <p className="max-w-[640px] text-[16px] leading-[1.6] text-ink/70 xl:text-[17px]">
+            Connect leaf symptoms with class predictions. Compare similar
+            conditions and learn why image quality and uncertainty matter.
+          </p>
+          <a
+            href="#live-preview"
+            className="app-btn-quiet h-11 w-fit shrink-0 px-5 text-[14px] font-semibold xl:ml-auto"
+          >
+            Explore the sample leaves
+            <LuArrowUpRight aria-hidden="true" size={16} />
+          </a>
+        </Reveal>
       </div>
     </section>
   );
