@@ -11,7 +11,8 @@ far as you need.
 | 1 | [getting-started.md](getting-started.md) | First-time contributors | You want to get the whole stack running locally and make your first prediction |
 | 2 | [architecture.md](architecture.md) | Contributors, reviewers | You need to understand *why* the system is shaped this way — components, request lifecycles, security model, key decisions |
 | 3 | [codebase-guide.md](codebase-guide.md) | Contributors | You know *what* you want to change and need to find *where* — a file-by-file map of backend, frontend, and database |
-| 4 | [superpowers/](superpowers/) | Historians | You want the original design spec and implementation plan that built the project |
+| 4 | [deployment.md](deployment.md) | Deployers | You are putting Leafwise on the internet — Vercel + Docker backend + Supabase, step by step |
+| 5 | [superpowers/](superpowers/) | Historians | You want the original design spec and implementation plan that built the project |
 
 Also here: [`research/`](research/) — the original training notebook, kept as a
 research-only artifact (never executed by the app).

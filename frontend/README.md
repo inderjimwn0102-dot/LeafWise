@@ -63,7 +63,8 @@ frontend/
 ├── next.config.ts              Next.js configuration
 ├── app/
 │   ├── layout.tsx              root HTML shell, metadata, fonts
-│   ├── (marketing)/            public pages (home, /supported-plants)
+│   ├── (marketing)/            public pages (home, about, technology, roadmap,
+│   │                           /supported-plants, legal & guidance)
 │   ├── (auth)/                 login, signup, forgot/reset password, OAuth callback
 │   ├── (app)/                  workspace pages behind requireUser():
 │   │                           dashboard, predict, history, predictions/[id],
@@ -221,6 +222,21 @@ npm run lint        # ESLint
 
 Run `npx next typegen` first if `typecheck` complains about missing route
 types on a fresh clone.
+
+## Vercel
+
+One Vercel project serves both hostnames:
+
+1. Import the repo with **Root Directory = `frontend/`**.
+2. Set the six `NEXT_PUBLIC_*` variables from the table above, pointed at
+   your production domains and backend URL. They are inlined at build time —
+   redeploy after changing them.
+3. Add both the apex domain and the `app.` subdomain to the same project.
+4. In Supabase, add the production HTTPS redirect URLs (see
+   [Supabase Auth setup](#supabase-auth-setup)).
+
+Full walkthrough — backend container, env vars, and a post-deploy
+verification checklist: [docs/deployment.md](../docs/deployment.md).
 
 ## Troubleshooting
 

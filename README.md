@@ -119,7 +119,8 @@ Then open <http://lvh.me:3000> (sign up) and <http://app.lvh.me:3000>
 │   └── README.md                  API surface, error codes, auth details
 ├── frontend/                      Next.js web app
 │   ├── app/
-│   │   ├── (marketing)/           public pages: home, supported plants
+│   │   ├── (marketing)/           public pages: home, about, technology, roadmap,
+│   │   │                           supported plants, legal & guidance
 │   │   ├── (auth)/                login, signup, password reset, OAuth callback
 │   │   ├── (app)/                 workspace: dashboard, predict, history, profile, …
 │   │   └── api/auth/token/        server-side token bridge for the browser
@@ -136,6 +137,7 @@ Then open <http://lvh.me:3000> (sign up) and <http://app.lvh.me:3000>
 │   ├── getting-started.md         clone → configure → run → first prediction
 │   ├── architecture.md            system design, request lifecycles, decisions
 │   ├── codebase-guide.md          "I want to change X → look here"
+│   ├── deployment.md              production deploy: Vercel + Docker backend + Supabase
 │   └── research/                  original training notebook (research-only)
 ├── .github/                       issue templates, PR template, CI workflow
 ├── CONTRIBUTING.md                contribution workflow and quality gates
@@ -152,6 +154,7 @@ Then open <http://lvh.me:3000> (sign up) and <http://app.lvh.me:3000>
 | [docs/getting-started.md](docs/getting-started.md) | Zero-to-first-prediction local setup, incl. troubleshooting |
 | [docs/architecture.md](docs/architecture.md) | System design, auth & prediction lifecycles, security model, key decisions |
 | [docs/codebase-guide.md](docs/codebase-guide.md) | File-by-file map: where to make each kind of change |
+| [docs/deployment.md](docs/deployment.md) | Production deployment: Vercel (frontend), Docker (backend), Supabase — env vars, health checks, verification checklist |
 | [backend/README.md](backend/README.md) | API endpoints, error codes, auth verification, test commands |
 | [frontend/README.md](frontend/README.md) | Route groups, proxy behavior, API client, Supabase/Vercel setup |
 | [supabase/README.md](supabase/README.md) | Applying the schema, seed, and security model |
@@ -209,6 +212,14 @@ Health probes while the API runs: `GET /health/live` (always 200) and
 
 Secrets are git-ignored — never commit `.env` files. The service-role key is
 server-only and must never appear in any `NEXT_PUBLIC_` variable.
+
+## Deployment
+
+Production runs the frontend on **Vercel** (apex + `app.` subdomain, one
+project), the FastAPI service as a **Docker** container
+(`backend/Dockerfile`), and hosted **Supabase**. Step-by-step setup,
+required env vars, health checks, and a post-deploy verification checklist:
+**[docs/deployment.md](docs/deployment.md)**.
 
 ## Responsible use
 

@@ -235,6 +235,15 @@ Responses use the camelCase contract from the design spec; errors use:
   `user_id` in `services/` before data or image URLs leave the process.
 - Upload limits are enforced before TensorFlow sees the payload (also guards
   against decompression bombs).
-- Request-rate limits are infrastructure-level and configured in Task 8.
+- Request-rate limits are not implemented in the app — configure them at your
+  hosting platform before a public launch
+  (see [docs/deployment.md](../docs/deployment.md)).
 - See [docs/architecture.md §6](../docs/architecture.md) for the full
   security model.
+
+## Deployment
+
+Container-ready via [`Dockerfile`](Dockerfile) (build context = this folder,
+model assets baked in). Required production env vars, platform steps
+(Render/Railway/Fly or any Docker host), health checks, and sizing notes:
+[docs/deployment.md](../docs/deployment.md).
