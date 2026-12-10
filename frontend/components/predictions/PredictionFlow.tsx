@@ -51,7 +51,7 @@ export default function PredictionFlow() {
       {authRequired && (
         <Link
           href="/login?next=%2Fpredict"
-          className="app-btn-dark px-6 py-3 text-[14px]"
+          className="app-btn-dark w-full px-6 py-3 text-[14px] sm:w-auto"
         >
           <>Sign in again <LuArrowRight aria-hidden="true" size={15} /></>
         </Link>
@@ -63,14 +63,14 @@ export default function PredictionFlow() {
           <div className="flex flex-wrap gap-4">
             <Link
               href={`/predictions/${result.id}`}
-              className="app-btn-dark px-6 py-3 text-[14px]"
+              className="app-btn-dark w-full px-6 py-3 text-[14px] sm:w-auto"
             >
               <>Open result &amp; feedback <LuArrowRight aria-hidden="true" size={15} /></>
             </Link>
             <button
               type="button"
               onClick={() => setResult(null)}
-              className="app-btn-quiet px-6 py-3 text-[14px]"
+              className="app-btn-quiet w-full px-6 py-3 text-[14px] sm:w-auto"
             >
               Scan another leaf
             </button>

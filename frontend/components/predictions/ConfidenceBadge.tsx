@@ -6,20 +6,19 @@ const labels: Record<ConfidenceState, string> = {
   uncertain: "Uncertain",
 };
 
-const colors: Record<ConfidenceState, { background: string; color: string; dot: string }> = {
-  high: { background: "#e6f7ec", color: "#168a45", dot: "#25c65a" },
-  review_recommended: { background: "#fff4e0", color: "#a35a20", dot: "#f2c94c" },
-  uncertain: { background: "#fff0eb", color: "#a33b28", dot: "#ef6545" },
+const styles: Record<ConfidenceState, { className: string; dotClass: string }> = {
+  high: { className: "app-badge-high", dotClass: "app-bar-high" },
+  review_recommended: { className: "app-badge-review", dotClass: "app-bar-review" },
+  uncertain: { className: "app-badge-uncertain", dotClass: "app-bar-uncertain" },
 };
 
 export default function ConfidenceBadge({ state }: { state: ConfidenceState }) {
-  const style = colors[state];
+  const style = styles[state];
   return (
     <span
-      className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[12px] font-semibold"
-      style={{ background: style.background, color: style.color }}
+      className={`${style.className} inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[12px] font-semibold`}
     >
-      <span className="h-2 w-2 rounded-full" style={{ background: style.dot }} />
+      <span className={`h-2 w-2 rounded-full ${style.dotClass}`} />
       {labels[state]}
     </span>
   );

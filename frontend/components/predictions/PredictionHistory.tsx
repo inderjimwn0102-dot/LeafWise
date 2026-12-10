@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LuArrowRight } from "react-icons/lu";
 import { useState } from "react";
 import ConfidenceBadge from "@/components/predictions/ConfidenceBadge";
 import { apiClient } from "@/lib/api-browser";
@@ -41,16 +40,16 @@ export default function PredictionHistory({
 
   if (rows.length === 0) {
     return (
-      <div className="rounded-3xl border border-dashed border-ink/20 bg-paper px-6 py-14 text-center">
-        <p className="font-display text-[24px] text-ink">No scans yet</p>
-        <p className="mt-2 text-[14px] text-ink/60">
+      <div className="app-card px-6 py-14 text-center">
+        <p className="font-display text-[24px] text-inkstrong">No scans yet</p>
+        <p className="mt-2 text-[14px] text-muted">
           Your completed predictions will appear here.
         </p>
         <Link
           href="/predict"
-          className="mt-6 inline-flex rounded-full bg-ink px-6 py-3 text-[14px] font-medium text-paper"
+          className="app-btn-primary mt-6 px-6 py-3 text-[14px]"
         >
-          <>Scan your first leaf <LuArrowRight aria-hidden="true" size={15} /></>
+          Scan your first leaf
         </Link>
       </div>
     );
@@ -59,7 +58,7 @@ export default function PredictionHistory({
   return (
     <div>
       {error && (
-        <p role="alert" className="mb-5 rounded-xl bg-red-50 px-4 py-3 text-[14px] text-red-700">
+        <p role="alert" className="app-alert-error mb-5 rounded-xl px-4 py-3 text-[14px]">
           {error}
         </p>
       )}
@@ -67,16 +66,16 @@ export default function PredictionHistory({
         {rows.map((row) => (
           <li
             key={row.id}
-            className="flex flex-wrap items-center gap-4 rounded-2xl border border-ink/10 bg-paper px-5 py-4"
+            className="app-card flex flex-wrap items-center gap-4 px-5 py-4"
           >
             <div className="min-w-0 flex-1">
               <Link
                 href={`/predictions/${row.id}`}
-                className="font-display text-[19px] text-ink hover:underline"
+                className="font-display text-[19px] text-inkstrong hover:underline"
               >
                 {row.plant} · {row.condition}
               </Link>
-              <p className="mt-1 text-[12px] text-ink/50">
+              <p className="mt-1 text-[12px] text-muted">
                 {shortDate(row.createdAt)} · {(row.confidence * 100).toFixed(1)}% ·{" "}
                 {row.modelVersion}
               </p>
@@ -86,7 +85,7 @@ export default function PredictionHistory({
               type="button"
               disabled={busyId === row.id}
               onClick={() => remove(row.id)}
-              className="rounded-full border border-ink/15 px-4 py-2 text-[13px] font-medium text-ink transition hover:bg-bone disabled:opacity-60"
+              className="app-btn-quiet px-4 py-2 text-[13px]"
             >
               {busyId === row.id ? "Deleting…" : "Delete"}
             </button>

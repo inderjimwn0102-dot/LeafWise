@@ -6,7 +6,10 @@ export default function Greeting() {
   const { user } = useAppUser();
   return (
     <>
-      Hi, {user.name} <span aria-hidden="true">🌱</span>
+      Hi, {user.name}{" "}
+      <span aria-hidden="true" className="greeting-wave">
+        👋
+      </span>
     </>
   );
 }

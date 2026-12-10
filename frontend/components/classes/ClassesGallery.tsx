@@ -48,8 +48,8 @@ export default function ClassesGallery({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {FILTERS.map((item) => (
             <button
               key={item.value}
@@ -68,12 +68,12 @@ export default function ClassesGallery({
       </div>
 
       {initialQuery && (
-        <div className="mt-5 flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 text-[13px]">
+        <div className="mt-5 flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-[13px]">
           <Icon name="search" size={16} className="text-muted" />
           <span>
-            Results for <strong className="text-forest">“{initialQuery}”</strong>
+            Results for <strong className="text-inkstrong">“{initialQuery}”</strong>
           </span>
-          <Link href="/classes" className="ml-auto font-semibold text-forest hover:underline">
+          <Link href="/classes" className="ml-auto font-semibold text-inkstrong hover:underline">
             Clear
           </Link>
         </div>
@@ -88,7 +88,7 @@ export default function ClassesGallery({
               href={`/classes?plant=${encodeURIComponent(group.plant)}`}
               className="app-card-flat group overflow-hidden transition hover:-translate-y-0.5 hover:border-sky"
             >
-              <div className="relative h-[180px] w-full bg-soft">
+              <div className="relative h-[160px] w-full bg-soft sm:h-[180px]">
                 <Image
                   src={asset.image}
                   alt={group.plant}
@@ -102,12 +102,12 @@ export default function ClassesGallery({
               </div>
               <div className="flex items-center gap-3 p-4">
                 <div className="min-w-0 flex-1">
-                  <h2 className="truncate text-[17px] font-bold text-forest">{group.plant}</h2>
+                  <h2 className="truncate text-[17px] font-bold text-inkstrong">{group.plant}</h2>
                   <p className="mt-1 text-[12px] text-muted">
                     {group.conditions.length} {group.conditions.length === 1 ? "class" : "classes"} to explore
                   </p>
                 </div>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-soft text-forest transition group-hover:bg-forest group-hover:text-white">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-soft text-inkstrong transition group-hover:bg-forest group-hover:text-white">
                   <Icon name="arrowUpRight" size={16} />
                 </span>
               </div>
@@ -118,7 +118,7 @@ export default function ClassesGallery({
 
       {visible.length === 0 && (
         <div className="app-card mt-6 py-14 text-center">
-          <p className="text-[16px] font-semibold text-forest">No classes match that search</p>
+          <p className="text-[16px] font-semibold text-inkstrong">No classes match that search</p>
           <p className="mt-2 text-[13px] text-muted">Try another plant or condition.</p>
           <Link href="/classes" className="app-btn-quiet mt-5 px-5 py-2.5 text-[13px]">
             Show all crops

@@ -24,7 +24,7 @@ export default function LivePreviewSection() {
         aria-hidden="true"
         className="object-cover object-center"
       />
-      <div className="absolute inset-0 bg-[#03061a]/35" aria-hidden="true" />
+      <div className="absolute inset-0 bg-night/35" aria-hidden="true" />
 
       <div className="relative mx-auto flex w-full max-w-[1728px] flex-col items-center px-6 pt-16 pb-16 text-center md:px-10 xl:px-[180px] xl:pt-[90px] xl:pb-0">
         <p className="text-[14px] leading-[21px] text-paper">05 / LIVE PREVIEW</p>

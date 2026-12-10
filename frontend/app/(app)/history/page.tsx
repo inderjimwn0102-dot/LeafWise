@@ -35,12 +35,12 @@ export default async function HistoryPage() {
             Every leaf, every observation, all in one private place.
           </p>
         </div>
-        <Link href="/predict" className="app-btn-primary px-5 py-3 text-[14px]">
+        <Link href="/predict" className="app-btn-primary w-full px-5 py-3 text-[14px] sm:w-auto">
           <Icon name="plus" size={16} /> Scan a leaf
         </Link>
       </div>
       {errorMessage ? (
-        <p role="alert" className="app-card px-5 py-4 text-[14px] text-[#a33b28]">
+        <p role="alert" className="app-alert-error rounded-xl px-5 py-4 text-[14px]">
           {errorMessage}
         </p>
       ) : (

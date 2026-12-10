@@ -36,9 +36,9 @@ export default async function ClassesPage({
   return (
     <>
       <PageHeader title="38 Classes" />
-      <div className="mb-7 max-w-[720px]">
+      <div className="mb-7 max-w-180">
         <p className="text-[13px] font-semibold text-muted">Know what you&apos;re growing.</p>
-        <h2 className="mt-2 text-[28px] font-bold leading-tight tracking-[-0.03em] text-forest sm:text-[32px]">
+        <h2 className="mt-2 text-[28px] font-bold leading-tight tracking-[-0.03em] text-inkstrong sm:text-[32px]">
           Explore the supported classes
         </h2>
         <p className="mt-3 text-[15px] leading-6 text-muted">
@@ -46,14 +46,14 @@ export default async function ClassesPage({
         </p>
       </div>
       {errorMessage ? (
-        <p role="alert" className="app-card px-5 py-4 text-[14px] text-[#a33b28]">
+        <p role="alert" className="app-alert-error rounded-xl px-5 py-4 text-[14px]">
           {errorMessage}
         </p>
       ) : (
         <ClassesGallery groups={groups} initialPlant={plant} initialQuery={q} />
       )}
       <p className="app-card mt-6 px-6 py-5 text-[13px] leading-6 text-muted">
-        <strong className="text-forest">A focused library. A clearer starting point.</strong> Matches are
+        <strong className="text-inkstrong">A focused library. A clearer starting point.</strong> Matches are
         limited to these supported crops and conditions. An unfamiliar plant may not return a reliable match.
       </p>
     </>

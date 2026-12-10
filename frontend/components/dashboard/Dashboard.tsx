@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/app/icons";
 import { cropAsset } from "@/lib/plant-assets";
+import { predictionStatus } from "@/lib/prediction-status";
 import type { PredictionSummary } from "@/lib/types";
 
 function formatDate(value: string): string {
@@ -15,13 +16,6 @@ function formatDate(value: string): string {
   }).format(date);
 }
 
-function statusFor(row: PredictionSummary): { label: string; color: string } {
-  if (row.condition.toLowerCase() === "healthy") return { label: "Healthy", color: "#25c65a" };
-  if (row.confidenceState === "high") return { label: "High confidence", color: "#f2c94c" };
-  if (row.confidenceState === "review_recommended") return { label: "Needs review", color: "#ef6545" };
-  return { label: "Uncertain", color: "#ef6545" };
-}
-
 function OverviewCard({ rows }: { rows: PredictionSummary[] }) {
   const healthy = rows.filter((row) => row.condition.toLowerCase() === "healthy").length;
   const percentage = rows.length ? Math.round((healthy / rows.length) * 100) : 0;
@@ -33,16 +27,16 @@ function OverviewCard({ rows }: { rows: PredictionSummary[] }) {
   ];
 
   return (
-    <section className="app-card flex min-h-[300px] flex-col p-7" aria-labelledby="overview-heading">
-      <h2 id="overview-heading" className="text-[20px] font-bold tracking-[-0.02em] text-forest">
+    <section className="app-card flex min-h-[260px] flex-col p-5 sm:min-h-[300px] sm:p-7" aria-labelledby="overview-heading">
+      <h2 id="overview-heading" className="text-[20px] font-bold tracking-[-0.02em] text-inkstrong">
         Overview
       </h2>
       <div className="mt-9 flex flex-wrap items-end gap-3">
-        <p className="text-[40px] font-bold leading-none tracking-[-0.04em] text-forest">
+        <p className="text-[40px] font-bold leading-none tracking-[-0.04em] text-inkstrong">
           {rows.length} <span className="text-[24px]">Scans</span>
         </p>
         {rows.length > 0 && (
-          <span className="rounded-full bg-[#e6f7ec] px-3 py-1.5 text-[12px] font-bold text-[#168a45]">
+          <span className="app-badge-healthy rounded-full px-3 py-1.5 text-[12px] font-bold">
             +{percentage}% Healthy
           </span>
         )}
@@ -50,7 +44,7 @@ function OverviewCard({ rows }: { rows: PredictionSummary[] }) {
       <div className="mt-auto grid grid-cols-4 gap-2 pt-8">
         {actions.map((action) => (
           <Link key={action.label} href={action.href} className="group flex flex-col items-center gap-2 text-center">
-            <span className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-soft text-forest transition group-hover:bg-line/70">
+            <span className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-soft text-inkstrong transition group-hover:bg-line/70">
               <Icon name={action.icon} size={21} />
             </span>
             <span className="text-[13px] font-medium text-inkstrong">{action.label}</span>
@@ -64,97 +58,148 @@ function OverviewCard({ rows }: { rows: PredictionSummary[] }) {
 function PhotoGuideBanner() {
   return (
     <section
-      className="relative min-h-[300px] overflow-hidden rounded-2xl p-8"
+      className="relative overflow-hidden rounded-2xl"
       style={{ background: "var(--color-sky)" }}
       aria-labelledby="guide-heading"
     >
-      <div className="relative z-10 max-w-[70%]">
-        <h2 id="guide-heading" className="text-[26px] font-bold leading-tight tracking-[-0.025em] text-forest">
+      {/* The foliage artwork is a frame with a clean white centre — use it
+          full-bleed over the original sky colour (multiply turns the white
+          centre into sky) and place the text in that empty centre. */}
+      <Image
+        src="/images/botanical-foliage.webp"
+        alt=""
+        fill
+        sizes="(max-width: 768px) 100vw, 400px"
+        className="object-cover object-center mix-blend-multiply"
+      />
+      <div className="relative z-10 flex min-h-[260px] flex-col items-center justify-center px-6 py-8 text-center sm:min-h-[300px] sm:px-10">
+        <h2
+          id="guide-heading"
+          className="text-balance text-[26px] font-bold leading-tight tracking-[-0.025em] text-forest"
+        >
           Leaf Photo Guide
         </h2>
-        <p className="mt-4 text-[15px] leading-6 text-forest/85">
+        <p className="mt-3 max-w-[280px] text-balance text-[15px] leading-6 text-forest/85">
           Ensure accurate results with clear photos.
         </p>
         <Link
           href="/photo-guide"
-          className="mt-6 inline-flex rounded-full bg-white px-6 py-3 text-[14px] font-bold text-forest transition hover:bg-white/90"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-bold text-forest transition hover:bg-white/90"
         >
-          Learn More
+          Learn More <Icon name="arrowRight" size={16} />
         </Link>
-      </div>
-      <div className="absolute inset-y-0 right-0 w-[46%]">
-        <Image
-          src="/images/botanical-foliage.webp"
-          alt=""
-          fill
-          sizes="(max-width: 768px) 50vw, 200px"
-          className="object-cover object-right opacity-90 mix-blend-multiply"
-        />
       </div>
     </section>
   );
 }
 
-function RecentScansTable({ rows }: { rows: PredictionSummary[] }) {
+function RecentScans({ rows }: { rows: PredictionSummary[] }) {
+  const recent = rows.slice(0, 3);
+
   return (
-    <section className="app-card p-7" aria-labelledby="recent-heading">
-      <h2 id="recent-heading" className="text-[20px] font-bold tracking-[-0.02em] text-forest">
-        Recent Leaf Scans
-      </h2>
-      <div className="app-scroll mt-6 overflow-x-auto">
-        <table className="w-full min-w-[620px] border-collapse">
-          <thead>
-            <tr className="border-b border-line">
-              <th className="app-table-head">Plant</th>
-              <th className="app-table-head">Detection</th>
-              <th className="app-table-head">Confidence</th>
-              <th className="app-table-head">Date</th>
-              <th className="app-table-head">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.slice(0, 5).map((row) => {
-              const status = statusFor(row);
-              return (
-                <tr key={row.id} className="border-b border-line last:border-0">
-                  <td className="py-4 pl-3 pr-2">
-                    <Link href={`/predictions/${row.id}`} className="flex items-center gap-3 hover:underline">
-                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-soft">
-                        <Image src={cropAsset(row.plant).image} alt="" fill sizes="44px" className="object-cover" />
-                      </span>
-                      <span className="text-[14px] font-medium text-inkstrong">{row.plant}</span>
-                    </Link>
-                  </td>
-                  <td className="px-3 text-[14px] text-inkstrong">{row.condition}</td>
-                  <td className="px-3 text-[14px] text-inkstrong">{(row.confidence * 100).toFixed(1)}%</td>
-                  <td className="px-3 text-[14px] text-inkstrong">{formatDate(row.createdAt)}</td>
-                  <td className="px-3">
-                    <span className="inline-flex items-center gap-2 text-[13px] text-muted">
-                      <span className="h-2.5 w-2.5 rounded-full" style={{ background: status.color }} />
-                      {status.label}
-                    </span>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-        {rows.length === 0 && (
-          <div className="py-10 text-center">
-            <p className="text-[15px] font-semibold text-forest">No scans yet</p>
-            <p className="mt-1 text-[13px] text-muted">Your completed predictions will appear here.</p>
-            <Link href="/predict" className="app-btn-primary mt-5 px-5 py-2.5 text-[13px]">
-              Scan your first leaf
-            </Link>
-          </div>
+    <section className="app-card p-4 sm:p-6" aria-labelledby="recent-heading">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 id="recent-heading" className="text-[20px] font-bold tracking-[-0.02em] text-inkstrong">
+            Recent Leaf Scans
+          </h2>
+          <p className="mt-1 text-[13px] text-muted">Your latest completed predictions</p>
+        </div>
+        {rows.length > 0 && (
+          <Link
+            href="/history"
+            className="app-btn-quiet group px-4 py-2.5 text-[13px] font-semibold"
+          >
+            View all history
+            <Icon name="arrowRight" size={15} className="transition group-hover:translate-x-0.5" />
+          </Link>
         )}
       </div>
-      {rows.length > 0 && (
-        <div className="mt-5 flex justify-end">
-          <Link href="/history" className="text-[13px] font-semibold text-forest hover:underline">
-            View all history →
+
+      {recent.length > 0 ? (
+        <ul className="mt-5 space-y-3">
+          {recent.map((row) => {
+            const status = predictionStatus(row);
+            const confidence = Math.min(100, Math.max(0, row.confidence * 100));
+            return (
+              <li key={row.id} className="app-card-flat history-row group overflow-hidden">
+                <Link
+                  href={`/predictions/${row.id}`}
+                  aria-label={`Open ${row.plant} result`}
+                  className="flex items-center gap-3.5 p-4 active:bg-soft sm:gap-4 sm:p-5"
+                >
+                  <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-soft sm:h-14 sm:w-14">
+                    <Image src={cropAsset(row.plant).image} alt="" fill sizes="56px" className="object-cover" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[16px] font-semibold text-inkstrong sm:text-[17px]">
+                      {row.plant}
+                    </span>
+                    <span className="mt-0.5 block truncate text-[13px] text-muted sm:text-[14px]">
+                      {row.condition}
+                    </span>
+                    <span className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[12px] text-muted">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${status.badge}`}
+                      >
+                        <span className={`h-1.5 w-1.5 rounded-full ${status.barClass}`} />
+                        {status.label}
+                      </span>
+                      <span className={`font-semibold sm:hidden ${status.textClass}`}>
+                        {confidence.toFixed(1)}% confident
+                      </span>
+                      <span aria-hidden="true" className="sm:hidden">
+                        ·
+                      </span>
+                      <span>{formatDate(row.createdAt)}</span>
+                    </span>
+                    <span className="mt-2.5 block h-1.5 w-full max-w-[200px] overflow-hidden rounded-full bg-line">
+                      <span
+                        className={`block h-full rounded-full ${status.barClass}`}
+                        style={{ width: `${confidence}%` }}
+                      />
+                    </span>
+                  </span>
+                  <span className="hidden shrink-0 items-center gap-4 pl-2 sm:flex">
+                    <span className="text-right">
+                      <span className={`block text-[18px] font-bold leading-none ${status.textClass}`}>
+                        {confidence.toFixed(1)}%
+                      </span>
+                      <span className="mt-1.5 block text-[11px] font-medium uppercase tracking-[0.08em] text-muted">
+                        confidence
+                      </span>
+                    </span>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-muted transition group-hover:border-sky group-hover:text-inkstrong">
+                      <Icon
+                        name="arrowUpRight"
+                        size={17}
+                        className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      />
+                    </span>
+                  </span>
+                  <Icon name="arrowRight" size={18} className="shrink-0 text-muted sm:hidden" />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <div className="py-10 text-center">
+          <p className="text-[15px] font-semibold text-inkstrong">No scans yet</p>
+          <p className="mt-1 text-[13px] text-muted">Your completed predictions will appear here.</p>
+          <Link href="/predict" className="app-btn-primary mt-5 px-5 py-2.5 text-[13px]">
+            Scan your first leaf
           </Link>
         </div>
+      )}
+
+      {rows.length > 4 && (
+        <p className="mt-4 text-center text-[12px] text-muted">
+          Showing 4 of {rows.length} scans — the rest are in your{" "}
+          <Link href="/history" className="font-semibold text-inkstrong underline-offset-2 hover:underline">
+            History
+          </Link>
+        </p>
       )}
     </section>
   );
@@ -162,52 +207,126 @@ function RecentScansTable({ rows }: { rows: PredictionSummary[] }) {
 
 function FeaturedDetection({ rows }: { rows: PredictionSummary[] }) {
   const featured = rows[0];
+  const status = featured ? predictionStatus(featured) : null;
+  const confidence = featured
+    ? Math.min(100, Math.max(0, featured.confidence * 100))
+    : 0;
 
   return (
-    <section className="flex flex-col overflow-hidden rounded-2xl" style={{ background: "var(--color-forest)" }} aria-label="Featured detection">
-      <div className="relative h-[300px] w-full shrink-0 sm:h-[380px] xl:h-[420px]">
+    <section
+      className="relative flex flex-col overflow-hidden rounded-2xl"
+      style={{ background: "var(--app-fill)" }}
+      aria-label="Featured detection"
+    >
+      {/* Proper image band on top at every size — no overlay, no hover zoom. */}
+      <div className="relative h-44 shrink-0 sm:h-[220px] xl:h-[230px]">
         <Image
           src="/images/farm-illustration.webp"
           alt="Illustration of a healthy farm landscape"
           fill
           priority
-          sizes="(max-width: 1280px) 100vw, 420px"
-          className="object-cover"
+          sizes="(max-width: 1280px) 100vw, 400px"
+          className="object-cover object-[center_60%]"
         />
       </div>
-      <div className="flex flex-1 flex-col p-7 text-white">
-        {featured ? (
+
+      {featured && status && (
+        <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-3 p-4 sm:p-5">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold shadow-sm ring-1 ring-black/5 ${status.badge}`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${status.barClass}`} />
+            {status.label}
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-inkstrong shadow-sm ring-1 ring-black/5">
+            <Icon name="history" size={13} />
+            {formatDate(featured.createdAt)}
+          </span>
+        </div>
+      )}
+
+      <div className="relative flex flex-1 flex-col p-5 text-white sm:p-6">
+        {featured && status ? (
           <>
-            <h2 className="text-[24px] font-bold leading-tight tracking-[-0.025em]">
-              {featured.plant} — {featured.condition}
-            </h2>
-            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
-              <p className="text-[14px] text-white/70">{featured.modelVersion}</p>
-              <p className="text-[16px] font-bold text-[#5ce08a]">
-                {(featured.confidence * 100).toFixed(1)}% Match
-              </p>
+            <div className="flex items-start gap-4">
+              <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-white/10 ring-1 ring-white/25 sm:h-16 sm:w-16">
+                <Image
+                  src={cropAsset(featured.plant).image}
+                  alt=""
+                  fill
+                  sizes="64px"
+                  className="object-cover"
+                />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white/60">
+                  <Icon name="sparkle" size={13} className="text-lime" />
+                  Latest detection
+                </p>
+                <h2 className="mt-2 text-[22px] font-bold leading-tight tracking-[-0.025em] sm:text-[25px]">
+                  {featured.plant} — {featured.condition}
+                </h2>
+                <p className="mt-1.5 text-[13px] text-white/65">{featured.modelVersion}</p>
+              </div>
             </div>
-            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/20">
-              <div
-                className="h-full rounded-full bg-[#25c65a]"
-                style={{ width: `${Math.min(100, Math.max(0, featured.confidence * 100))}%` }}
-              />
+
+            <div className="mt-auto pt-6">
+              <div className="flex items-baseline justify-between gap-3">
+                <p className="text-[13px] font-semibold text-white/70">Confidence</p>
+                <p className="text-[20px] font-bold leading-none">
+                  {confidence.toFixed(1)}%
+                  <span className="ml-1.5 text-[13px] font-semibold text-white/60">match</span>
+                </p>
+              </div>
+              <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white/15">
+                <div
+                  className={`h-full rounded-full ${status.barClass}`}
+                  style={{ width: `${confidence}%` }}
+                />
+              </div>
+              <p className="mt-2.5 text-[12px] text-white/55">AI-assisted estimate only</p>
+
+              <div className="mt-5 flex flex-col gap-2.5">
+                <Link href="/predict" className="app-btn-primary w-full px-6 py-3.5 text-[15px]">
+                  Scan New Leaf <Icon name="arrowRight" size={17} />
+                </Link>
+                <Link
+                  href={`/predictions/${featured.id}`}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-[15px] font-semibold text-inkstrong transition hover:bg-white/90"
+                >
+                  View result <Icon name="arrowUpRight" size={16} />
+                </Link>
+              </div>
             </div>
-            <Link href="/predict" className="app-btn-primary mt-auto w-full py-3.5 text-[15px]">
-              Scan New Leaf <Icon name="arrowRight" size={17} />
-            </Link>
-            <p className="mt-4 text-center text-[12px] text-white/60">AI-assisted estimate only</p>
           </>
         ) : (
           <>
-            <h2 className="text-[24px] font-bold leading-tight">Your next discovery starts here</h2>
-            <p className="mt-3 text-[14px] leading-6 text-white/70">
-              Scan a leaf to see its most likely plant and condition, with a confidence estimate.
-            </p>
-            <Link href="/predict" className="app-btn-primary mt-auto w-full py-3.5 text-[15px]">
-              Scan New Leaf <Icon name="arrowRight" size={17} />
-            </Link>
-            <p className="mt-4 text-center text-[12px] text-white/60">AI-assisted estimate only</p>
+            <div className="flex items-start gap-4">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/25 sm:h-16 sm:w-16">
+                <Icon name="leaf" size={26} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white/60">
+                  <Icon name="sparkle" size={13} className="text-lime" />
+                  Get started
+                </p>
+                <h2 className="mt-2 text-[22px] font-bold leading-tight tracking-[-0.025em] sm:text-[25px]">
+                  Your next discovery starts here
+                </h2>
+                <p className="mt-2 text-[14px] leading-6 text-white/75">
+                  Scan a leaf to see its most likely plant and condition, with a confidence
+                  estimate.
+                </p>
+              </div>
+            </div>
+            <div className="mt-auto pt-6">
+              <Link href="/predict" className="app-btn-primary w-full px-6 py-3.5 text-[15px]">
+                Scan New Leaf <Icon name="arrowRight" size={17} />
+              </Link>
+              <p className="mt-3.5 text-center text-[12px] text-white/55">
+                AI-assisted estimate only
+              </p>
+            </div>
           </>
         )}
       </div>
@@ -219,7 +338,7 @@ export default function Dashboard({ rows, error }: { rows: PredictionSummary[]; 
   return (
     <>
       {error && (
-        <p role="alert" className="mb-6 rounded-xl border border-line bg-white px-5 py-3 text-[14px] text-[#a33b28]">
+        <p role="alert" className="app-alert-error mb-6 rounded-xl px-5 py-3 text-[14px]">
           {error}
         </p>
       )}
@@ -229,7 +348,7 @@ export default function Dashboard({ rows, error }: { rows: PredictionSummary[]; 
             <OverviewCard rows={rows} />
             <PhotoGuideBanner />
           </div>
-          <RecentScansTable rows={rows} />
+          <RecentScans rows={rows} />
         </div>
         <FeaturedDetection rows={rows} />
       </div>

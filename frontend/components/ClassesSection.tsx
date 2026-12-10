@@ -100,7 +100,7 @@ function CropCardView({ card }: { card: CropCard }) {
           className="h-full rounded-[10px]"
           style={{
             width: `${(card.classes / 38) * 100}%`,
-            background: "linear-gradient(90deg, #21bd94 0%, #e8fc47 100%)",
+            background: "linear-gradient(90deg, var(--color-tealbright) 0%, var(--color-lime) 100%)",
           }}
         />
       </div>

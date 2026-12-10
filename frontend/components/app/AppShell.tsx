@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { AppContext, type AppUser } from "@/components/app/AppContext";
+import { useEffect, useState } from "react";
+import Brand from "@/components/Brand";
+import { AppContext, type AppTheme, type AppUser } from "@/components/app/AppContext";
 import { Icon, type IconName } from "@/components/app/icons";
 
 type NavItem = { href: string; label: string; icon: IconName };
@@ -21,13 +22,14 @@ function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/** Shared marketing wordmark (`Brand`), sized/colored for the light app surface. */
 function Logo() {
   return (
-    <Link href="/dashboard" className="flex items-center gap-2.5 text-forest">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-soft text-forest">
-        <Icon name="leaf" size={23} />
-      </span>
-      <span className="text-[26px] font-bold tracking-[-0.04em]">leafwise</span>
+    <Link
+      href="/dashboard"
+      className="font-display text-[28px] leading-[37.4px] text-inkstrong transition-opacity duration-200 hover:opacity-80 xl:text-[34px]"
+    >
+      <Brand />
     </Link>
   );
 }
@@ -45,7 +47,7 @@ function NavLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () 
             aria-current={active ? "page" : undefined}
             className="flex items-center gap-3.5 rounded-xl px-4 py-3 text-[15px] font-medium transition-colors"
             style={{
-              background: active ? "var(--color-forest)" : "transparent",
+              background: active ? "var(--app-fill)" : "transparent",
               color: active ? "#fff" : "var(--color-inkstrong)",
             }}
           >
@@ -75,7 +77,7 @@ function SidebarFooter({
         aria-current={pathname === "/settings" ? "page" : undefined}
         className="flex items-center gap-3.5 rounded-xl px-4 py-3 text-[15px] font-medium transition-colors"
         style={{
-          background: pathname === "/settings" ? "var(--color-forest)" : "transparent",
+          background: pathname === "/settings" ? "var(--app-fill)" : "transparent",
           color: pathname === "/settings" ? "#fff" : "var(--color-inkstrong)",
         }}
       >
@@ -106,9 +108,29 @@ export default function AppShell({
 }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<AppTheme>("light");
+  const [themeLoaded, setThemeLoaded] = useState(false);
+
+  // Load the saved theme once for the whole app session (deferred via rAF,
+  // matching PageHeader's pattern, so SSR/hydration agree on "light" first).
+  // The persist effect stays idle until loading finishes so the default
+  // "light" can never overwrite a saved "dark" preference on mount.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setTheme(window.localStorage.getItem("leafwise:theme") === "dark" ? "dark" : "light");
+      setThemeLoaded(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    if (!themeLoaded) return;
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("leafwise:theme", theme);
+  }, [theme, themeLoaded]);
 
   return (
-    <AppContext.Provider value={{ user, signOut }}>
+    <AppContext.Provider value={{ user, signOut, theme, setTheme }}>
       <div className="app-root min-h-screen lg:grid lg:grid-cols-[270px_minmax(0,1fr)]">
         <aside className="sticky top-0 hidden h-screen flex-col border-r border-line bg-surface px-6 py-9 lg:flex">
           <div className="px-3">
@@ -117,7 +139,7 @@ export default function AppShell({
           <div className="mt-14">
             <NavLinks pathname={pathname} />
           </div>
-          <div className="px-1">
+          <div className="px-1 mt-auto">
             <SidebarFooter signOut={signOut} pathname={pathname} />
           </div>
         </aside>
@@ -130,7 +152,7 @@ export default function AppShell({
               aria-label={menuOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-forest"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-line text-inkstrong"
             >
               <Icon name={menuOpen ? "close" : "menu"} size={21} />
             </button>
@@ -138,7 +160,7 @@ export default function AppShell({
           {menuOpen && (
             <div className="fixed inset-0 z-30 bg-forest/30 lg:hidden" onClick={() => setMenuOpen(false)}>
               <div
-                className="flex h-full w-[276px] flex-col border-r border-line bg-surface px-6 py-8"
+                className="flex h-full w-69 max-w-[85vw] flex-col border-r border-line bg-surface px-6 py-8"
                 onClick={(event) => event.stopPropagation()}
               >
                 <Logo />
@@ -154,8 +176,8 @@ export default function AppShell({
             </div>
           )}
 
-          <main className="app-scroll min-w-0 flex-1 px-5 py-6 sm:px-8 lg:px-14 lg:py-10">
-            <div className="mx-auto w-full max-w-[1500px]">{children}</div>
+          <main className="app-scroll min-w-0 flex-1 px-4 py-6 sm:px-8 lg:px-14 lg:py-10">
+            <div className="mx-auto w-full max-w-375">{children}</div>
           </main>
         </div>
       </div>

@@ -45,7 +45,7 @@ export default function HowItWorksSection() {
         aria-hidden="true"
         className="object-cover object-center"
       />
-      <div className="absolute inset-0 bg-[#140904]/25" aria-hidden="true" />
+      <div className="absolute inset-0 bg-night/25" aria-hidden="true" />
 
       <div className="relative mx-auto flex w-full max-w-[1728px] flex-col items-center px-6 pt-16 pb-16 text-center md:px-10 xl:px-[140px] xl:pt-[126px] xl:pb-0">
         <p className="text-[14px] leading-[21.7px] text-paper">

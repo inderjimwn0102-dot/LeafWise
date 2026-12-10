@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Lora } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const inter = Inter({
@@ -31,7 +32,13 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${lora.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* Apply the saved app theme before first paint (app pages only style off it). */}
+        <Script id="leafwise-theme" strategy="beforeInteractive">
+          {`try{var t=window.localStorage.getItem("leafwise:theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}}catch(e){}`}
+        </Script>
+        {children}
+      </body>
     </html>
   );
 }

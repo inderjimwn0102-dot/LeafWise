@@ -69,7 +69,7 @@ export default function ImageUpload({
   const shownError = localError ?? error;
 
   return (
-    <div className="rounded-2xl border border-dashed border-line bg-soft p-6 sm:p-8">
+    <div className="rounded-2xl border border-dashed border-line bg-soft p-5 sm:p-8">
       <input
         ref={inputRef}
         id="leaf-image"
@@ -84,9 +84,9 @@ export default function ImageUpload({
           <img
             src={preview}
             alt="Selected leaf preview"
-            className="max-h-[280px] w-auto rounded-2xl object-contain"
+            className="max-h-[280px] w-auto max-w-full rounded-2xl object-contain"
           />
-          <p className="text-center text-[14px] text-ink/65">
+          <p className="break-all px-2 text-center text-[14px] text-muted">
             {file?.name} · {file ? (file.size / 1024).toFixed(0) : 0} KB
           </p>
           <div className="flex flex-wrap justify-center gap-3">
@@ -94,7 +94,7 @@ export default function ImageUpload({
               type="button"
               disabled={busy}
               onClick={() => file && onSubmit(file)}
-              className="app-btn-primary px-6 py-3 text-[15px]"
+              className="app-btn-primary w-full px-6 py-3 text-[15px] sm:w-auto"
             >
               {busy ? "Analyzing…" : "Analyze leaf →"}
             </button>
@@ -106,7 +106,7 @@ export default function ImageUpload({
                 setFile(null);
                 if (inputRef.current) inputRef.current.value = "";
               }}
-              className="app-btn-quiet px-6 py-3 text-[15px]"
+              className="app-btn-quiet w-full px-6 py-3 text-[15px] sm:w-auto"
             >
               Choose another
             </button>
@@ -117,10 +117,10 @@ export default function ImageUpload({
           htmlFor="leaf-image"
           className="flex cursor-pointer flex-col items-center gap-4 py-10 text-center"
         >
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#168a45]">
+          <span className="app-text-success flex h-14 w-14 items-center justify-center rounded-full bg-surface">
             <Icon name="upload" size={26} />
           </span>
-          <span className="text-[24px] font-bold tracking-[-0.025em] text-forest">
+          <span className="text-[20px] font-bold tracking-[-0.025em] text-inkstrong sm:text-[24px]">
             Drop your leaf photo here
           </span>
           <span className="text-[14px] text-muted">
@@ -132,7 +132,7 @@ export default function ImageUpload({
       {shownError && (
         <p
           role="alert"
-          className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-[14px] text-red-700"
+          className="app-alert-error mt-5 rounded-xl px-4 py-3 text-[14px]"
         >
           {shownError}
         </p>

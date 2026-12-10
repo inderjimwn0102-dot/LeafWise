@@ -7,9 +7,13 @@ export type AppUser = {
   email: string;
 };
 
+export type AppTheme = "light" | "dark";
+
 type AppContextValue = {
   user: AppUser;
   signOut: () => Promise<void>;
+  theme: AppTheme;
+  setTheme: (theme: AppTheme) => void;
 };
 
 export const AppContext = createContext<AppContextValue | null>(null);

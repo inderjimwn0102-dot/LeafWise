@@ -59,7 +59,7 @@ export default function PredictionDetailActions({
         onSubmit={submitFeedback}
         className="app-card p-6"
       >
-        <h2 className="text-[20px] font-bold text-forest">Was this helpful?</h2>
+        <h2 className="text-[20px] font-bold text-inkstrong">Was this helpful?</h2>
         <p className="mt-2 text-[13px] text-muted">
           One response per prediction. Your feedback stays private.
         </p>
@@ -92,19 +92,19 @@ export default function PredictionDetailActions({
         <button
           type="submit"
           disabled={busy}
-          className="app-btn-dark mt-4 px-6 py-3 text-[14px]"
+          className="app-btn-dark mt-4 w-full px-6 py-3 text-[14px] sm:w-auto"
         >
           {busy ? "Saving…" : "Send feedback"}
         </button>
         {feedbackMessage && (
-          <p role="status" className="mt-4 text-[13px] text-[#168a45]">
+          <p role="status" className="app-text-success mt-4 text-[13px]">
             {feedbackMessage}
           </p>
         )}
       </form>
 
       {error && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-[14px] text-red-700">
+        <p role="alert" className="app-alert-error rounded-xl px-4 py-3 text-[14px]">
           {error}
         </p>
       )}
@@ -113,7 +113,7 @@ export default function PredictionDetailActions({
         type="button"
         onClick={remove}
         disabled={busy}
-        className="app-btn-quiet px-6 py-3 text-[14px] text-cta"
+        className="app-btn-danger w-full px-6 py-3 text-[14px] sm:w-auto"
       >
         Delete this prediction
       </button>

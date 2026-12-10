@@ -13,7 +13,7 @@ export default function PredictionResult({ result }: { result: PredictionRespons
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-[12px] font-semibold text-muted">Most likely match</p>
-          <h2 className="mt-2 text-[28px] font-bold leading-tight tracking-[-0.03em] text-forest">
+          <h2 className="mt-2 text-[23px] font-bold leading-tight tracking-[-0.03em] text-inkstrong sm:text-[28px]">
             {result.plant} · {result.condition}
           </h2>
         </div>
@@ -34,7 +34,7 @@ export default function PredictionResult({ result }: { result: PredictionRespons
       <div className="mt-7 grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl bg-soft p-5">
           <p className="text-[13px] text-muted">Top-1 confidence</p>
-          <p className="mt-2 text-[36px] font-bold leading-none tracking-[-0.04em] text-forest">
+          <p className="mt-2 text-[36px] font-bold leading-none tracking-[-0.04em] text-inkstrong">
             {(result.confidence * 100).toFixed(1)}%
           </p>
           <p className="mt-3 text-[12px] leading-5 text-muted">Raw model probability, not a calibrated guarantee.</p>
@@ -47,19 +47,19 @@ export default function PredictionResult({ result }: { result: PredictionRespons
       </div>
 
       <div className="mt-8">
-        <h3 className="text-[15px] font-bold text-forest">Top three matches</h3>
+        <h3 className="text-[15px] font-bold text-inkstrong">Top three matches</h3>
         <ol className="mt-3 space-y-3">
           {result.topPredictions.map((item, index) => (
             <li key={`${item.condition}-${index}`} className="rounded-xl border border-line px-4 py-3">
               <div className="flex items-center gap-4">
                 <span className="text-[12px] font-semibold text-muted">0{index + 1}</span>
                 <span className="flex-1 text-[14px] font-medium text-inkstrong">{item.condition}</span>
-                <span className="text-[14px] font-bold text-forest">{(item.score * 100).toFixed(1)}%</span>
+                <span className="text-[14px] font-bold text-inkstrong">{(item.score * 100).toFixed(1)}%</span>
               </div>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-soft">
                 <div
-                  className="h-full rounded-full"
-                  style={{ width: `${Math.min(100, item.score * 100)}%`, background: index === 0 ? "var(--color-healthy)" : "var(--color-sky)" }}
+                  className={`h-full rounded-full ${index === 0 ? "app-bar-healthy" : "bg-sky"}`}
+                  style={{ width: `${Math.min(100, item.score * 100)}%` }}
                 />
               </div>
             </li>
@@ -68,7 +68,7 @@ export default function PredictionResult({ result }: { result: PredictionRespons
       </div>
 
       {result.confidenceState === "uncertain" && (
-        <p className="mt-7 rounded-xl bg-[#fff4e8] px-5 py-4 text-[14px] leading-6 text-[#a35a20]">
+        <p className="app-alert-warning mt-7 rounded-xl px-5 py-4 text-[14px] leading-6">
           This result is uncertain. Do not treat it as a diagnosis. Try another clear, centered leaf photo or ask
           an agricultural professional.
         </p>

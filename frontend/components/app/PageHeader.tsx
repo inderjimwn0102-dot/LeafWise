@@ -13,7 +13,7 @@ import type { DiseaseInformation, PredictionSummary } from "@/lib/types";
 type Panel = "search" | "notifications" | "settings" | "account" | null;
 
 export default function PageHeader({ title }: { title: React.ReactNode }) {
-  const { user, signOut } = useAppUser();
+  const { user, signOut, theme, setTheme } = useAppUser();
   const router = useRouter();
   const controlsRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -23,7 +23,6 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
   const [diseases, setDiseases] = useState<DiseaseInformation[] | null>(null);
   const [recent, setRecent] = useState<PredictionSummary[] | null>(null);
   const [readIds, setReadIds] = useState<string[]>([]);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [language, setLanguage] = useState("English");
   const [scanUpdates, setScanUpdates] = useState(true);
   const [productNews, setProductNews] = useState(false);
@@ -31,7 +30,6 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       const stored = window.localStorage;
-      setTheme(stored.getItem("leafwise:theme") === "dark" ? "dark" : "light");
       setLanguage(stored.getItem("leafwise:language") ?? "English");
       setScanUpdates(stored.getItem("leafwise:scan-updates") !== "false");
       setProductNews(stored.getItem("leafwise:product-news") === "true");
@@ -44,11 +42,6 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
     });
     return () => cancelAnimationFrame(frame);
   }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem("leafwise:theme", theme);
-  }, [theme]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -137,13 +130,13 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
   }
 
   return (
-    <header className="mb-9 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-      <h1 className="text-[30px] font-bold leading-tight tracking-[-0.035em] text-forest sm:text-[36px]">
+    <header className="mb-7 flex flex-col gap-4 sm:mb-9 sm:gap-5 xl:flex-row xl:items-start xl:justify-between xl:gap-6">
+      <h1 className="text-[26px] font-bold leading-tight tracking-[-0.035em] text-inkstrong sm:text-[36px]">
         {title}
       </h1>
 
-      <div ref={controlsRef} className="relative flex flex-wrap items-center justify-start gap-2.5 sm:justify-end sm:gap-3">
-        <div className="relative">
+      <div ref={controlsRef} className="relative flex items-center gap-2 sm:flex-wrap sm:justify-end sm:gap-3">
+        <div className="relative min-w-0 flex-1 sm:flex-none sm:w-auto">
           <input
             ref={searchRef}
             type="search"
@@ -159,24 +152,24 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
             onKeyDown={(event) => {
               if (event.key === "Enter") submitSearch();
             }}
-            placeholder="Search plants or diseases..."
+            placeholder="Search…"
             aria-label="Search plants or diseases"
-            className="h-[52px] w-[160px] rounded-xl border border-line bg-surface pl-10 pr-9 text-[13px] text-inkstrong shadow-none outline-none placeholder:text-muted focus:border-sky sm:w-[300px] sm:pl-12 sm:pr-14 sm:text-[14px] lg:w-[360px]"
+            className="h-11 w-full rounded-xl border border-line bg-surface pl-9 pr-3 text-[16px] text-inkstrong shadow-none outline-none placeholder:text-muted focus:border-sky sm:h-[52px] sm:w-[300px] sm:pl-12 sm:pr-14 sm:text-[14px] lg:w-[360px]"
           />
-          <Icon name="search" size={19} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
-          <span className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-line bg-soft px-2 py-1 text-[11px] font-medium text-muted">
+          <Icon name="search" size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted sm:left-4" />
+          <span className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-line bg-soft px-2 py-1 text-[11px] font-medium text-muted sm:block">
             ⌘ K
           </span>
 
           {panel === "search" && (
-            <div className="app-popover w-[420px] p-5">
+            <div className="app-popover w-[min(420px,calc(100vw-2rem))] p-5">
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-[15px] font-bold">Search results</h2>
                 <button
                   type="button"
                   aria-label="Close search"
                   onClick={() => setPanel(null)}
-                  className="text-muted hover:text-forest"
+                  className="text-muted hover:text-inkstrong"
                 >
                   <Icon name="close" size={17} />
                 </button>
@@ -197,11 +190,11 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
                           onClick={() => setPanel(null)}
                           className="flex items-center gap-3 rounded-xl bg-soft p-2.5 transition hover:bg-line/60"
                         >
-                          <span className="relative h-10 w-10 overflow-hidden rounded-lg bg-white">
+                          <span className="relative h-10 w-10 overflow-hidden rounded-lg bg-soft">
                             <Image src={cropAsset(plant).image} alt="" fill sizes="40px" className="object-cover" />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block text-[14px] font-semibold text-forest">{plant}</span>
+                            <span className="block text-[14px] font-semibold text-inkstrong">{plant}</span>
                             <span className="block text-[12px] text-muted">
                               {cropAsset(plant).category} · {count} {count === 1 ? "class" : "classes"}
                             </span>
@@ -221,11 +214,11 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
                           onClick={() => setPanel(null)}
                           className="flex items-center gap-3 rounded-xl p-2.5 transition hover:bg-soft"
                         >
-                          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-soft text-forest">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-soft text-inkstrong">
                             <Icon name="focus" size={18} />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block text-[14px] font-semibold text-forest">{disease.condition}</span>
+                            <span className="block text-[14px] font-semibold text-inkstrong">{disease.condition}</span>
                             <span className="block text-[12px] text-muted">
                               {disease.plant} · possible condition
                             </span>
@@ -242,7 +235,7 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
                   )}
                   <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-[12px] text-muted">
                     <span>{cropResults.length + conditionResults.length} results</span>
-                    <button type="button" onClick={submitSearch} className="font-semibold text-forest hover:underline">
+                    <button type="button" onClick={submitSearch} className="font-semibold text-inkstrong hover:underline">
                       Enter to view all ↵
                     </button>
                   </div>
@@ -258,16 +251,16 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
             aria-label="Notifications"
             aria-expanded={panel === "notifications"}
             onClick={() => open("notifications")}
-            className="relative flex h-[52px] w-[52px] items-center justify-center rounded-xl border border-line bg-surface text-forest transition hover:bg-soft"
+            className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-inkstrong transition hover:bg-soft sm:h-[52px] sm:w-[52px]"
           >
             <Icon name="bell" size={21} />
             {unread > 0 && <span className="absolute right-3 top-3 h-2 w-2 rounded-full bg-cta" />}
           </button>
           {panel === "notifications" && (
-            <div className="app-popover w-[360px]">
-              <div className="flex items-start justify-between">
+            <div className="app-popover w-[min(360px,calc(100vw-2rem))]">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-[17px] font-bold text-forest">Notifications</h2>
+                  <h2 className="text-[17px] font-bold text-inkstrong">Notifications</h2>
                   <p className="mt-1 text-[12px] text-muted">
                     {unread} unread {unread === 1 ? "update" : "updates"}
                   </p>
@@ -282,7 +275,7 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
                         JSON.stringify((recent ?? []).map((row) => row.id)),
                       );
                     }}
-                    className="text-[12px] font-semibold text-forest hover:underline"
+                    className="text-[12px] font-semibold text-inkstrong hover:underline"
                   >
                     Mark all as read
                   </button>
@@ -299,11 +292,11 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
                     onClick={() => setPanel(null)}
                     className={`flex items-start gap-3 rounded-xl p-3 ${readIds.includes(row.id) ? "" : "bg-soft"}`}
                   >
-                    <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-white">
+                    <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-soft">
                       <Image src={cropAsset(row.plant).image} alt="" fill sizes="40px" className="object-cover" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[13px] font-semibold text-forest">
+                      <span className="block text-[13px] font-semibold text-inkstrong">
                         Your {row.plant} scan is ready
                       </span>
                       <span className="block text-[12px] text-muted">
@@ -340,15 +333,15 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
             aria-label="Quick settings"
             aria-expanded={panel === "settings"}
             onClick={() => open("settings")}
-            className="flex h-[52px] w-[52px] items-center justify-center rounded-xl border border-line bg-surface text-forest transition hover:bg-soft"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-inkstrong transition hover:bg-soft sm:h-[52px] sm:w-[52px]"
           >
             <Icon name="gear" size={21} />
           </button>
           {panel === "settings" && (
-            <div className="app-popover w-[350px]">
+            <div className="app-popover w-[min(350px,calc(100vw-2rem))]">
               <div className="flex items-start justify-between">
                 <div>
-                  <h2 className="text-[17px] font-bold text-forest">Quick settings</h2>
+                  <h2 className="text-[17px] font-bold text-inkstrong">Quick settings</h2>
                   <p className="mt-1 text-[12px] text-muted">A few preferences, right where you need them.</p>
                 </div>
                 <button type="button" aria-label="Close" onClick={() => setPanel(null)} className="text-muted">
@@ -363,10 +356,10 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
                     type="button"
                     onClick={() => setTheme(value)}
                     className={`flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[13px] font-semibold capitalize transition ${
-                      theme === value ? "bg-white text-forest shadow-sm" : "text-muted"
+                      theme === value ? "bg-surface text-inkstrong shadow-sm ring-1 ring-line" : "text-muted"
                     }`}
                   >
-                    <Icon name={value === "light" ? "sun" : "layers"} size={16} />
+                    <Icon name={value === "light" ? "sun" : "moon"} size={16} />
                     {value}
                   </button>
                 ))}
@@ -388,7 +381,7 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
               <div className="mt-2 space-y-3">
                 <label className="flex items-center justify-between gap-3 text-[13px]">
                   <span>
-                    <span className="block font-semibold text-forest">Scan updates</span>
+                    <span className="block font-semibold text-inkstrong">Scan updates</span>
                     <span className="block text-[12px] text-muted">When a new analysis is ready</span>
                   </span>
                   <input
@@ -398,12 +391,12 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
                       setScanUpdates(event.target.checked);
                       togglePreference("leafwise:scan-updates", event.target.checked);
                     }}
-                    className="h-5 w-5 accent-[#1aa67a]"
+                    className="h-5 w-5 accent-teal"
                   />
                 </label>
                 <label className="flex items-center justify-between gap-3 text-[13px]">
                   <span>
-                    <span className="block font-semibold text-forest">Product news</span>
+                    <span className="block font-semibold text-inkstrong">Product news</span>
                     <span className="block text-[12px] text-muted">Occasional updates from Leafwise</span>
                   </span>
                   <input
@@ -413,7 +406,7 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
                       setProductNews(event.target.checked);
                       togglePreference("leafwise:product-news", event.target.checked);
                     }}
-                    className="h-5 w-5 accent-[#1aa67a]"
+                    className="h-5 w-5 accent-teal"
                   />
                 </label>
               </div>
@@ -430,20 +423,20 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
             aria-label="Your account"
             aria-expanded={panel === "account"}
             onClick={() => open("account")}
-            className="h-[52px] w-[52px] overflow-hidden rounded-full border-2 border-white bg-soft shadow-sm transition hover:border-line"
+            className="h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-line bg-soft shadow-sm transition hover:border-muted sm:h-[52px] sm:w-[52px]"
           >
             <Image src="/images/avatar.webp" alt="" width={52} height={52} className="h-full w-full object-cover" />
           </button>
           {panel === "account" && (
-            <div className="app-popover w-[320px] p-5">
+            <div className="app-popover w-[min(320px,calc(100vw-2rem))] p-5">
               <div className="flex items-center gap-3">
                 <Image src="/images/avatar.webp" alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
                 <div className="min-w-0">
-                  <p className="truncate text-[15px] font-bold text-forest">{user.name}</p>
+                  <p className="truncate text-[15px] font-bold text-inkstrong">{user.name}</p>
                   <p className="truncate text-[12px] text-muted">{user.email}</p>
                 </div>
               </div>
-              <span className="mt-3 inline-block rounded-full bg-soft px-3 py-1 text-[12px] font-medium text-forest">
+              <span className="mt-3 inline-block rounded-full bg-soft px-3 py-1 text-[12px] font-medium text-inkstrong">
                 Personal workspace
               </span>
               <div className="my-4 h-px bg-line" />

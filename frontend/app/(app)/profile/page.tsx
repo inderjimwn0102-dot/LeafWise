@@ -35,19 +35,19 @@ export default async function ProfilePage() {
         </p>
       </div>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <section className="app-card p-7">
+        <section className="app-card p-5 sm:p-7">
           <div className="flex items-center gap-4">
-            <Image src="/images/avatar.webp" alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
-            <div>
-              <p className="text-[18px] font-bold text-forest">{profile?.fullName ?? "Gardener"}</p>
-              <p className="text-[13px] text-muted">{profile?.email ?? "Signed in"}</p>
+            <Image src="/images/avatar.webp" alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-full object-cover" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[18px] font-bold text-inkstrong">{profile?.fullName ?? "Gardener"}</p>
+              <p className="break-all text-[13px] text-muted">{profile?.email ?? "Signed in"}</p>
             </div>
           </div>
           <dl className="mt-7 divide-y divide-line border-t border-line">
             {rows.map((row) => (
               <div key={row.label} className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <dt className="text-[13px] text-muted">{row.label}</dt>
-                <dd className="text-[15px] font-medium text-inkstrong capitalize">{row.value}</dd>
+                <dd className="min-w-0 break-all text-[15px] font-medium text-inkstrong capitalize">{row.value}</dd>
               </div>
             ))}
           </dl>
@@ -56,8 +56,8 @@ export default async function ProfilePage() {
           )}
         </section>
         <aside className="space-y-5">
-          <section className="app-card p-7">
-            <h2 className="text-[18px] font-bold text-forest">Keep exploring</h2>
+          <section className="app-card p-5 sm:p-7">
+            <h2 className="text-[18px] font-bold text-inkstrong">Keep exploring</h2>
             <div className="mt-5 space-y-2">
               <Link href="/settings" className="flex items-center gap-3 rounded-xl px-3 py-3 text-[14px] font-medium hover:bg-soft">
                 <Icon name="settings" size={18} className="text-muted" /> Account settings
@@ -70,7 +70,7 @@ export default async function ProfilePage() {
               </Link>
             </div>
           </section>
-          <section className="rounded-2xl bg-forest p-7 text-white">
+          <section className="rounded-2xl bg-forest p-5 text-white sm:p-7">
             <h2 className="text-[20px] font-bold">Private by nature.</h2>
             <p className="mt-3 text-[13px] leading-6 text-white/70">
               Only you can see your saved predictions and their images.

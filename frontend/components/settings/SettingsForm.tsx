@@ -9,7 +9,7 @@ import { apiClient } from "@/lib/api-browser";
 import { updateProfile } from "@/lib/auth/actions";
 
 export default function SettingsForm() {
-  const { user } = useAppUser();
+  const { user, theme, setTheme } = useAppUser();
   const [state, formAction, pending] = useActionState(updateProfile, undefined);
   const [gardenType, setGardenType] = useState("Home garden");
   const [language, setLanguage] = useState("English");
@@ -59,18 +59,18 @@ export default function SettingsForm() {
   return (
     <>
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="app-card p-7">
-          <h2 className="text-[20px] font-bold text-forest">Your profile</h2>
+        <section className="app-card p-5 sm:p-7">
+          <h2 className="text-[20px] font-bold text-inkstrong">Your profile</h2>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <Image src="/images/avatar.webp" alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
             <div className="min-w-0 flex-1">
-              <p className="text-[17px] font-bold text-forest">{user.name}</p>
+              <p className="text-[17px] font-bold text-inkstrong">{user.name}</p>
               <p className="text-[13px] text-muted">A familiar face for your workspace.</p>
             </div>
             <button
               type="button"
               onClick={() => setNotice("Avatar uploads are not available in this demo.")}
-              className="app-btn-quiet px-5 py-2.5 text-[13px]"
+              className="app-btn-quiet w-full px-5 py-3 text-[13px] sm:w-auto sm:py-2.5"
             >
               Change photo
             </button>
@@ -134,23 +134,44 @@ export default function SettingsForm() {
               </select>
             </div>
             <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-              <button type="submit" disabled={pending} className="app-btn-primary px-6 py-3 text-[14px]">
+              <button type="submit" disabled={pending} className="app-btn-primary w-full px-6 py-3 text-[14px] sm:w-auto">
                 {pending ? "Saving…" : "Save changes"}
               </button>
               <p className="text-[13px] text-muted">Changes apply to your workspace.</p>
               {state?.error && <p role="alert" className="text-[13px] text-cta">{state.error}</p>}
-              {state?.message && <p className="text-[13px] text-[#168a45]">{state.message}</p>}
+              {state?.message && <p className="app-text-success text-[13px]">{state.message}</p>}
             </div>
           </form>
         </section>
 
         <div className="space-y-6">
-          <section className="app-card p-7">
-            <h2 className="text-[20px] font-bold text-forest">Notifications</h2>
+          <section className="app-card p-5 sm:p-7">
+            <h2 className="text-[20px] font-bold text-inkstrong">Appearance</h2>
+            <p className="mt-1 text-[12px] text-muted">Applies to the whole app, on every page.</p>
+            <div className="mt-4 flex rounded-xl bg-soft p-1" role="group" aria-label="Appearance">
+              {(["light", "dark"] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setTheme(value)}
+                  aria-pressed={theme === value}
+                  className={`flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-[13px] font-semibold capitalize transition ${
+                    theme === value ? "bg-surface text-inkstrong shadow-sm ring-1 ring-line" : "text-muted"
+                  }`}
+                >
+                  <Icon name={value === "light" ? "sun" : "moon"} size={16} />
+                  {value}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="app-card p-5 sm:p-7">
+            <h2 className="text-[20px] font-bold text-inkstrong">Notifications</h2>
             <div className="mt-6 space-y-6">
               <label className="flex items-start justify-between gap-4">
                 <span>
-                  <span className="block text-[14px] font-semibold text-forest">Scan updates</span>
+                  <span className="block text-[14px] font-semibold text-inkstrong">Scan updates</span>
                   <span className="block text-[13px] text-muted">Let me know when an analysis is ready.</span>
                 </span>
                 <input
@@ -160,12 +181,12 @@ export default function SettingsForm() {
                     setScanUpdates(event.target.checked);
                     savePreference("leafwise:scan-updates", String(event.target.checked));
                   }}
-                  className="mt-1 h-5 w-5 accent-[#1aa67a]"
+                  className="mt-1 h-5 w-5 accent-teal"
                 />
               </label>
               <label className="flex items-start justify-between gap-4">
                 <span>
-                  <span className="block text-[14px] font-semibold text-forest">Product news</span>
+                  <span className="block text-[14px] font-semibold text-inkstrong">Product news</span>
                   <span className="block text-[13px] text-muted">Occasional updates from Leafwise.</span>
                 </span>
                 <input
@@ -175,13 +196,13 @@ export default function SettingsForm() {
                     setProductNews(event.target.checked);
                     savePreference("leafwise:product-news", String(event.target.checked));
                   }}
-                  className="mt-1 h-5 w-5 accent-[#1aa67a]"
+                  className="mt-1 h-5 w-5 accent-teal"
                 />
               </label>
             </div>
           </section>
 
-          <section className="rounded-2xl bg-forest p-7 text-white">
+          <section className="rounded-2xl bg-forest p-5 text-white sm:p-7">
             <h2 className="text-[22px] font-bold">Private by nature.</h2>
             <p className="mt-3 text-[14px] leading-6 text-white/70">
               Your scan history is personal. Keep observations in your workspace and choose what you share.
@@ -193,20 +214,20 @@ export default function SettingsForm() {
         </div>
       </div>
 
-      <section className="app-card mt-6 p-7">
-        <h2 className="text-[20px] font-bold text-forest">Account &amp; security</h2>
+      <section className="app-card mt-6 p-5 sm:p-7">
+        <h2 className="text-[20px] font-bold text-inkstrong">Account &amp; security</h2>
         <p className="mt-2 text-[13px] text-muted">Keep your account secure and stay in control of your data.</p>
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <Link href="/reset-password" className="app-btn-quiet px-5 py-2.5 text-[13px]">Change password</Link>
-          <button type="button" onClick={downloadData} disabled={downloading} className="app-btn-quiet px-5 py-2.5 text-[13px]">
+        <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+          <Link href="/reset-password" className="app-btn-quiet w-full px-5 py-3 text-[13px] sm:w-auto sm:py-2.5">Change password</Link>
+          <button type="button" onClick={downloadData} disabled={downloading} className="app-btn-quiet w-full px-5 py-3 text-[13px] sm:w-auto sm:py-2.5">
             {downloading ? "Preparing…" : "Download my data"}
           </button>
           <button
             type="button"
             onClick={() => setNotice("Account deletion is handled by the project administrator.")}
-            className="ml-auto text-[13px] font-semibold text-cta hover:underline"
+            className="app-btn-danger w-full px-5 py-3 text-[13px] sm:ml-auto sm:w-auto sm:py-2.5"
           >
-            Delete account
+            <Icon name="trash" size={15} /> Delete account
           </button>
         </div>
         {notice && <p className="mt-4 text-[13px] text-muted">{notice}</p>}

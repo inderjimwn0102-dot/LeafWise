@@ -44,7 +44,7 @@ export default function SiteFooter() {
           className="object-cover object-center"
         />
       </div>
-      <div className="absolute inset-x-0 top-0 h-[636px] bg-[#0a0503]/40" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-[636px] bg-night/40" aria-hidden="true" />
 
       <div className="relative mx-auto w-full max-w-[1728px] px-6 py-14 md:px-10 xl:px-[116px] xl:pt-[70px] xl:pb-0">
         <div className="flex flex-col gap-12 xl:flex-row xl:items-start xl:justify-between xl:gap-[105px]">
