@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { LuArrowLeft } from "react-icons/lu";
 import {
   requestPasswordReset,
   updatePassword,
@@ -21,19 +22,19 @@ export default function PasswordForm({ mode }: PasswordFormProps) {
   const isForgot = mode === "forgot";
 
   return (
-    <div className="w-full max-w-[440px]">
-      <h1 className="font-display text-[40px] leading-[1.1] text-ink">
+    <div className="w-full rounded-3xl border border-line bg-surface p-6 shadow-[0_24px_50px_-32px_rgba(16,52,59,0.35)] sm:p-8">
+      <h1 className="font-display text-[32px] leading-[1.15] text-inkstrong sm:text-[36px]">
         {isForgot ? "Reset your password" : "Choose a new password"}
       </h1>
-      <p className="mt-3 text-[16px] leading-6 text-ink/70">
+      <p className="mt-2.5 text-[15px] leading-6 text-muted">
         {isForgot
           ? "We'll email you a secure link to choose a new password."
           : "Use at least 8 characters. This will replace your current password."}
       </p>
 
-      <form action={formAction} className="mt-9 flex flex-col gap-5">
-        <label className="flex flex-col gap-2">
-          <span className="text-[14px] font-medium text-ink">
+      <form action={formAction} className="mt-7 flex flex-col gap-4">
+        <label className="block">
+          <span className="app-label">
             {isForgot ? "Email" : "New password"}
           </span>
           <input
@@ -43,19 +44,25 @@ export default function PasswordForm({ mode }: PasswordFormProps) {
             required
             minLength={isForgot ? undefined : 8}
             placeholder={isForgot ? "you@example.com" : "At least 8 characters"}
-            className="h-12 rounded-xl border border-ink/15 bg-white px-4 text-[16px] outline-none transition focus:border-teal focus:ring-2 focus:ring-teal/30"
+            className="app-input h-12"
           />
         </label>
 
-        <div aria-live="polite" className="min-h-6 text-[14px]">
-          {state?.error && <p className="text-red-700">{state.error}</p>}
-          {state?.message && <p className="text-teal">{state.message}</p>}
+        <div aria-live="polite" className="text-[14px]">
+          {state?.error && (
+            <p className="app-alert-error rounded-xl px-4 py-3">{state.error}</p>
+          )}
+          {state?.message && (
+            <p className="rounded-xl bg-healthy-tint px-4 py-3 font-medium text-healthy-text">
+              {state.message}
+            </p>
+          )}
         </div>
 
         <button
           type="submit"
           disabled={pending}
-          className="h-12 rounded-full bg-ink px-6 text-[16px] font-medium text-paper transition hover:bg-night disabled:cursor-not-allowed disabled:opacity-60"
+          className="app-btn-primary h-12 w-full px-6 text-[15px] font-semibold"
         >
           {pending
             ? "Please wait…"
@@ -65,8 +72,12 @@ export default function PasswordForm({ mode }: PasswordFormProps) {
         </button>
       </form>
 
-      <p className="mt-8 text-[14px] text-ink/70">
-        <Link href="/login" className="font-medium text-teal hover:underline">
+      <p className="mt-7 text-center text-[14px] leading-6 text-muted">
+        <Link
+          href="/login"
+          className="inline-flex items-center gap-1.5 font-semibold text-cta underline-offset-4 hover:underline"
+        >
+          <LuArrowLeft aria-hidden="true" size={15} />
           Back to sign in
         </Link>
       </p>

@@ -43,48 +43,48 @@ export default function AuthForm({ mode, next = "/dashboard" }: AuthFormProps) {
   const text = copy[mode];
 
   return (
-    <div className="w-full max-w-[440px]">
-      <h1 className="font-display text-[40px] leading-[1.1] text-ink">
+    <div className="w-full rounded-3xl border border-line bg-surface p-6 shadow-[0_24px_50px_-32px_rgba(16,52,59,0.35)] sm:p-8">
+      <h1 className="font-display text-[32px] leading-[1.15] text-inkstrong sm:text-[36px]">
         {text.title}
       </h1>
-      <p className="mt-3 text-[16px] leading-6 text-ink/70">{text.subtitle}</p>
+      <p className="mt-2.5 text-[15px] leading-6 text-muted">{text.subtitle}</p>
 
-      <form action={formAction} className="mt-9 flex flex-col gap-5">
+      <form action={formAction} className="mt-7 flex flex-col gap-4">
         <input type="hidden" name="next" value={next} />
 
         {mode === "signup" && (
-          <label className="flex flex-col gap-2">
-            <span className="text-[14px] font-medium text-ink">Full name</span>
+          <label className="block">
+            <span className="app-label">Full name</span>
             <input
               name="fullName"
               type="text"
               autoComplete="name"
               required
               placeholder="Your name"
-              className="h-12 rounded-xl border border-ink/15 bg-white px-4 text-[16px] outline-none transition focus:border-teal focus:ring-2 focus:ring-teal/30"
+              className="app-input h-12"
             />
           </label>
         )}
 
-        <label className="flex flex-col gap-2">
-          <span className="text-[14px] font-medium text-ink">Email</span>
+        <label className="block">
+          <span className="app-label">Email</span>
           <input
             name="email"
             type="email"
             autoComplete="email"
             required
             placeholder="you@example.com"
-            className="h-12 rounded-xl border border-ink/15 bg-white px-4 text-[16px] outline-none transition focus:border-teal focus:ring-2 focus:ring-teal/30"
+            className="app-input h-12"
           />
         </label>
 
-        <label className="flex flex-col gap-2">
-          <span className="flex items-center justify-between text-[14px] font-medium text-ink">
+        <label className="block">
+          <span className="mb-[7px] flex items-center justify-between text-[13px] font-semibold text-inkstrong">
             Password
             {mode === "login" && (
               <Link
                 href="/forgot-password"
-                className="text-[13px] font-normal text-teal hover:underline"
+                className="text-[13px] font-semibold text-cta underline-offset-4 hover:underline"
               >
                 Forgot password?
               </Link>
@@ -97,46 +97,52 @@ export default function AuthForm({ mode, next = "/dashboard" }: AuthFormProps) {
             required
             minLength={8}
             placeholder="At least 8 characters"
-            className="h-12 rounded-xl border border-ink/15 bg-white px-4 text-[16px] outline-none transition focus:border-teal focus:ring-2 focus:ring-teal/30"
+            className="app-input h-12"
           />
         </label>
 
-        <div aria-live="polite" className="min-h-6 text-[14px]">
-          {state?.error && <p className="text-red-700">{state.error}</p>}
-          {state?.message && <p className="text-teal">{state.message}</p>}
+        <div aria-live="polite" className="text-[14px]">
+          {state?.error && (
+            <p className="app-alert-error rounded-xl px-4 py-3">{state.error}</p>
+          )}
+          {state?.message && (
+            <p className="rounded-xl bg-healthy-tint px-4 py-3 font-medium text-healthy-text">
+              {state.message}
+            </p>
+          )}
         </div>
 
         <button
           type="submit"
           disabled={pending}
-          className="h-12 rounded-full bg-ink px-6 text-[16px] font-medium text-paper transition hover:bg-night disabled:cursor-not-allowed disabled:opacity-60"
+          className="app-btn-primary h-12 w-full px-6 text-[15px] font-semibold"
         >
           {pending ? "Please wait…" : text.submit}
         </button>
       </form>
 
-      <div className="my-7 flex items-center gap-4 text-[13px] text-ink/50">
-        <span className="h-px flex-1 bg-ink/15" />
+      <div className="my-6 flex items-center gap-4 text-[13px] text-muted">
+        <span className="h-px flex-1 bg-line" />
         or
-        <span className="h-px flex-1 bg-ink/15" />
+        <span className="h-px flex-1 bg-line" />
       </div>
 
       <form action={signInWithGoogle}>
         <input type="hidden" name="next" value={next} />
         <button
           type="submit"
-          className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-ink/20 bg-white text-[15px] font-medium text-ink transition hover:bg-bone"
+          className="app-btn-quiet h-12 w-full gap-3 px-6 text-[15px] font-semibold"
         >
           <FaGoogle aria-hidden="true" size={18} />
           Continue with Google
         </button>
       </form>
 
-      <p className="mt-8 text-[14px] text-ink/70">
+      <p className="mt-7 text-center text-[14px] leading-6 text-muted">
         {text.switchText}{" "}
         <Link
           href={`${text.switchHref}?next=${encodeURIComponent(next)}`}
-          className="font-medium text-teal hover:underline"
+          className="font-semibold text-cta underline-offset-4 hover:underline"
         >
           {text.switchLabel}
         </Link>
