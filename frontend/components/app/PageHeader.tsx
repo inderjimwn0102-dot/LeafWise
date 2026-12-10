@@ -423,7 +423,7 @@ export default function PageHeader({ title }: { title: React.ReactNode }) {
             aria-label="Your account"
             aria-expanded={panel === "account"}
             onClick={() => open("account")}
-            className="h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-line bg-soft shadow-sm transition hover:border-muted sm:h-[52px] sm:w-[52px]"
+            className="h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-line bg-soft shadow-sm transition hover:shadow-md sm:h-[52px] sm:w-[52px]"
           >
             <Image src="/images/avatar.webp" alt="" width={52} height={52} className="h-full w-full object-cover" />
           </button>

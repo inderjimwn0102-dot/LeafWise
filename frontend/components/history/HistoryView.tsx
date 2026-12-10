@@ -199,7 +199,7 @@ export default function HistoryView({
                         confidence
                       </span>
                     </span>
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-muted transition group-hover:border-sky group-hover:text-inkstrong">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-soft text-muted transition group-hover:bg-forest group-hover:text-white">
                       <Icon
                         name="arrowUpRight"
                         size={18}

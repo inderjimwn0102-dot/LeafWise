@@ -86,7 +86,7 @@ export default function ClassesGallery({
             <Link
               key={group.plant}
               href={`/classes?plant=${encodeURIComponent(group.plant)}`}
-              className="app-card-flat group overflow-hidden transition hover:-translate-y-0.5 hover:border-sky"
+              className="app-card-flat group overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_-20px_rgba(16,52,59,0.35)]"
             >
               <div className="relative h-[160px] w-full bg-soft sm:h-[180px]">
                 <Image
