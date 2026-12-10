@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Icon } from "@/components/app/icons";
 import { cropAsset } from "@/lib/plant-assets";
 import { predictionStatus } from "@/lib/prediction-status";
+import { farmIllustration } from "@/lib/assets";
 import type { PredictionSummary } from "@/lib/types";
 
 function formatDate(value: string): string {
@@ -169,7 +170,7 @@ function RecentScans({ rows }: { rows: PredictionSummary[] }) {
                         confidence
                       </span>
                     </span>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-muted transition group-hover:border-sky group-hover:text-inkstrong">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-soft text-muted transition group-hover:bg-forest group-hover:text-white">
                       <Icon
                         name="arrowUpRight"
                         size={17}
@@ -221,7 +222,7 @@ function FeaturedDetection({ rows }: { rows: PredictionSummary[] }) {
       {/* Proper image band on top at every size — no overlay, no hover zoom. */}
       <div className="relative h-44 shrink-0 sm:h-[220px] xl:h-[230px]">
         <Image
-          src="/images/farm-illustration.webp"
+          src={farmIllustration}
           alt="Illustration of a healthy farm landscape"
           fill
           priority

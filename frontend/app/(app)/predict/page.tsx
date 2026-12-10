@@ -5,6 +5,7 @@ import Link from "next/link";
 import PageHeader from "@/components/app/PageHeader";
 import { Icon } from "@/components/app/icons";
 import PredictionFlow from "@/components/predictions/PredictionFlow";
+import { farmIllustration } from "@/lib/assets";
 
 export const metadata: Metadata = { title: "Scan Leaf · Leafwise" };
 export const instant = false;
@@ -53,7 +54,7 @@ export default async function PredictPage() {
         <aside className="app-card overflow-hidden">
           <div className="relative h-[170px] w-full">
             <Image
-              src="/images/farm-illustration.webp"
+              src={farmIllustration}
               alt="Illustration of a farm landscape"
               fill
               priority
