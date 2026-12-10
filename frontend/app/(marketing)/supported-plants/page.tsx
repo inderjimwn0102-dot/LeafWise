@@ -1,8 +1,12 @@
 import { connection } from "next/server";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
+import InfoPage from "@/components/InfoPage";
+import Reveal from "@/components/Reveal";
 import { serverApi } from "@/lib/api-server";
+import { cropAsset, type CropCategory } from "@/lib/plant-assets";
 import type { DiseaseInformation } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -11,6 +15,12 @@ export const metadata: Metadata = {
 };
 
 export const instant = false;
+
+const CATEGORY_LABEL: Record<CropCategory, string> = {
+  Fruit: "FRUIT",
+  Vegetable: "VEGETABLE",
+  "Field crop": "FIELD CROP",
+};
 
 function groupByPlant(diseases: DiseaseInformation[]): Map<string, string[]> {
   const groups = new Map<string, string[]>();
@@ -36,62 +46,100 @@ export default async function SupportedPlantsPage() {
   const groups = groupByPlant(diseases);
 
   return (
-    <main className="mx-auto max-w-[1100px] px-6 py-16 sm:px-10">
-      <p className="text-[13px] tracking-[0.16em] text-ink/45 uppercase">
-        Model coverage
-      </p>
-      <h1 className="mt-3 font-display text-[clamp(36px,5vw,64px)] leading-[1.08]">
-        Supported plants & conditions
-      </h1>
-      <p className="mt-5 max-w-[700px] text-[16px] leading-7 text-ink/70">
-        The classifier recognizes {diseases.length || 38} Plant Village classes,
-        including healthy leaves. This list is served by the same labels file
-        used to train the model.
-      </p>
-
+    <InfoPage
+      tag="Model coverage"
+      title="Supported plants & conditions"
+      intro={`The classifier recognizes ${diseases.length || 38} Plant Village classes across ${groups.size || 14} crops, including healthy leaves. This list is served by the same labels file used to train the model.`}
+    >
       {errorMessage ? (
-        <p role="alert" className="mt-10 rounded-2xl bg-red-50 px-5 py-4 text-[14px] text-red-700">
+        <p role="alert" className="app-alert-error mt-8 rounded-2xl px-5 py-4 text-[14px]">
           {errorMessage}
         </p>
       ) : (
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {Array.from(groups.entries()).map(([plant, conditions]) => (
-            <section
-              key={plant}
-              className="rounded-3xl border border-ink/10 bg-bone/50 p-6"
-            >
-              <h2 className="font-display text-[26px] text-ink">{plant}</h2>
-              <p className="mt-1 text-[12px] text-ink/50">
-                {conditions.length} {conditions.length === 1 ? "class" : "classes"}
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {conditions.map((condition) => (
-                  <li
-                    key={condition}
-                    className="rounded-full border border-ink/10 bg-paper px-3 py-1.5 text-[13px] text-ink/75"
-                  >
-                    {condition}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+        <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from(groups.entries()).map(([plant, conditions], index) => {
+            const asset = cropAsset(plant);
+            return (
+              <Reveal key={plant} delay={(index % 3) * 80} className="h-full">
+                {/* Same photo card register as the app Classes gallery and the
+                    home Supported Classes cards: crop photo, category badge,
+                    then the class list below. */}
+                <article className="app-card-flat app-lift group flex h-full flex-col overflow-hidden">
+                  <div className="relative h-[150px] w-full shrink-0 bg-soft sm:h-[160px]">
+                    <Image
+                      src={asset.image}
+                      alt={`${plant} crop`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 340px"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                    <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-[10px] font-bold tracking-[0.06em] text-forest">
+                      {CATEGORY_LABEL[asset.category]}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h2 className="text-[17px] font-bold leading-snug text-inkstrong">{plant}</h2>
+                      <span className="shrink-0 text-[12px] font-medium text-muted">
+                        {conditions.length} {conditions.length === 1 ? "class" : "classes"}
+                      </span>
+                    </div>
+                    <ul className="flex flex-wrap gap-1.5">
+                      {conditions.map((condition) => (
+                        <li
+                          key={condition}
+                          className={`rounded-full px-2.5 py-1 text-[12px] leading-[16px] ${
+                            condition.toLowerCase() === "healthy"
+                              ? "app-badge-healthy font-semibold"
+                              : "border border-line bg-surface text-inkstrong/80"
+                          }`}
+                        >
+                          {condition}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       )}
 
-      <p className="mt-12 max-w-[720px] text-[13px] leading-6 text-ink/55">
-        These classes come from a controlled research dataset. Real field photos
-        with varied backgrounds, lighting, and occlusion can reduce accuracy.
-        AI-assisted estimates must be confirmed by a qualified professional
-        before treatment decisions.
-      </p>
-
-      <Link
-        href="/login"
-        className="mt-8 inline-flex rounded-full bg-ink px-6 py-3 text-[14px] font-medium text-paper"
-      >
-        <>Sign in to scan a leaf <LuArrowRight aria-hidden="true" size={15} /></>
-      </Link>
-    </main>
+      <Reveal className="mt-6">
+        <section className="app-card app-lift flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="max-w-[560px]">
+            <h2 className="text-[17px] font-bold leading-snug text-inkstrong">
+              Not sure your leaf is covered?
+            </h2>
+            <p className="mt-1.5 text-[14px] leading-6 text-muted">
+              These classes come from a controlled research dataset — real field
+              photos can reduce accuracy. See{" "}
+              <Link
+                href="/responsible-use"
+                className="font-semibold text-inkstrong underline underline-offset-4 hover:text-cta"
+              >
+                Responsible use
+              </Link>{" "}
+              before acting on a result.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link
+              href="/signup?next=/predict"
+              className="app-btn-primary h-11 px-5 text-[14px] font-semibold"
+            >
+              Start scanning <LuArrowRight aria-hidden="true" size={15} />
+            </Link>
+            <Link
+              href="/responsible-use"
+              className="app-btn-quiet h-11 px-5 text-[14px] font-semibold"
+            >
+              Responsible use
+            </Link>
+          </div>
+        </section>
+      </Reveal>
+    </InfoPage>
   );
 }
