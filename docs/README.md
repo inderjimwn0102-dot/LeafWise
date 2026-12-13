@@ -23,6 +23,7 @@ Related documentation outside this folder:
 | --- | --- |
 | [../README.md](../README.md) | Project overview, features, quickstart, status |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | Contribution workflow, quality gates, PR expectations |
+| [repository-handoff.md](repository-handoff.md) | Delivering a full git-history copy of the repo to a client org / account |
 | [../backend/README.md](../backend/README.md) | API endpoints, error codes, auth verification, backend commands |
 | [../frontend/README.md](../frontend/README.md) | Frontend setup, route groups, Supabase/Vercel configuration |
 | [../supabase/README.md](../supabase/README.md) | Database schema, how to apply it, security model |
